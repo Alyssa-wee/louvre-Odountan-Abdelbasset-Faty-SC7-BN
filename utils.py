@@ -7,5 +7,5 @@ def chemin(nom):
 def charger_fichier(nom):
     adresse = chemin(nom)
     f = open(adresse,"r")
-    f.data.json()
+    f.json.load()
     f.close()
