@@ -7,4 +7,3 @@ def choisir_indices(type_affaire) :
     else :
         indices =
 def _cibles(role, verite) :
-
