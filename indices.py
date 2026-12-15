@@ -14,6 +14,18 @@ def choisir_indices(type_affaire) :
 def _cibles(role, verite) :*
     implique : []
     innocente : []
-    if role == "contournement_alarme" or if role == "temoignage_contradictoire" :
-        implique.append([complice])
 
+    coupable = verite["coupable principal"]
+    complice = verite["complice"]
+
+    if role == "contournement_alarme" or if role == "temoignage_contradictoire" :
+        if coupable == True :
+            implique.append(coupable)
+
+    if role == "empreinte_gants" or role == "chronologie_trou" :
+        implique.append()
+
+    if role == "extrait_camera" :
+        implique.append()
+
+def cartes_trouvees(detective, verite) :
