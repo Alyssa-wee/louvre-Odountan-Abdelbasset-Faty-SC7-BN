@@ -19,3 +19,5 @@ def noter_au_journal(message):
 
 
 
+
+
