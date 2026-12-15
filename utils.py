@@ -15,6 +15,8 @@ def ecrire_json(donnees,nom):
         json.dump(donnees, fichier, ensure_ascii=False, indent=4)
 
 def noter_au_journal(message):
+    with open("data/journal_enquete.txt", "a") as fichier:
+        fichier.write(message + "\n")
 
 
 
