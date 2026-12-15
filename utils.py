@@ -18,6 +18,9 @@ def noter_au_journal(message):
     with open("data/journal_enquete.txt", "a") as fichier:
         fichier.write(message + "\n")
 
+def remplacer_rapport(contenue):
+    with open("data/rapport_final.txt", "w") as fichier:
+        fichier.write(contenue)
 
 
 
