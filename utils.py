@@ -13,3 +13,9 @@ def charger_fichier(nom):
 def ecrire_json(donnees,nom):
     with open(nom, "w") as fichier:
         json.dump(donnees, fichier, ensure_ascii=False, indent=4)
+
+def noter_au_journal(message):
+
+
+
+
