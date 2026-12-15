@@ -19,7 +19,7 @@ def _cibles(role, verite) :*
     complice = verite["complice"]
 
     if role == "contournement_alarme" or if role == "temoignage_contradictoire" :
-        if coupable == True :
+        if complice != None :
             implique.append(coupable)
 
     if role == "empreinte_gants" or role == "chronologie_trou" :
