@@ -17,3 +17,4 @@ def main():
             "suspects_identifies": [],
             "indices_trouves": []
         }
+    print("Pret pour la nouvelle enquete Detective", nom_saisi)

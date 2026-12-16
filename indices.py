@@ -11,21 +11,65 @@ def choisir_indices(type_affaire) :
 
     return indices
 
-def _cibles(role, verite) :*
+
+
+
+def _cibles(role, verite) :
     implique : []
     innocente : []
 
     coupable = verite["coupable principal"]
     complice = verite["complice"]
+    piegee = verite["innocente"]
 
-    if role == "contournement_alarme" or if role == "temoignage_contradictoire" :
+    codes_visiteurs = []
+    for visiteur in VISITEURS:
+        codes_visiteurs.append(visiteur[0])
+
+    if role == "contournement_alarme" or role == "temoignage_contradictoire" :
         if complice != None :
+            cible = complice
+
+            else:
+            cible = coupable
+
+        if cible != None:
+            implique.append(cible)
+
+    elif role == "empreinte_gants" or role == "chronologie_trou":
+
+        if coupable != None:
             implique.append(coupable)
 
-    if role == "empreinte_gants" or role == "chronologie_trou" :
-        implique.append()
+    elif role == "extrait_camera":
 
-    if role == "extrait_camera" :
-        implique.append()
+        if verite["type_affaire"] == "mise_en_scene":
+            if piegee != None:
+                implique.append(piegee)
+        else:
+            if coupable != None:
+                implique.append(coupable)
+
+    elif role == "mise_en_scene":
+
+        if piegee != None:
+            implique.append(piegee)
+
+    elif role == "alibi_solide":
+
+        for visiteur in codes_visiteurs:
+            if visiteur != coupable and visiteur != piegee:
+                innocente.append(visiteur)
+
+    elif role == "faux_vol":
+
+        for visiteur in codes_visiteurs:
+            innocente.append(visiteur)
+
+    return implique, innocente
+
+
+
+
 
 def cartes_trouvees(detective, verite) :
