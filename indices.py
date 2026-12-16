@@ -24,7 +24,7 @@ def _cibles(role, verite) :
 
     codes_visiteurs = []
     for visiteur in VISITEURS:
-        codes_visiteurs.append(visiteur[0])
+        codes_visiteurs.append(visiteur["code"])
 
     if role == "contournement_alarme" or role == "temoignage_contradictoire" :
         if complice != None :
@@ -73,3 +73,88 @@ def _cibles(role, verite) :
 
 
 def cartes_trouvees(detective, verite) :
+    with open("indices.json", "r", encoding="utf-8") as f:
+        indices = json.load(f)
+
+    cartes = []
+    for indice in indices :
+        if indice["id"] in detective["indices_trouves"] :
+            implique, innocente = _cibles(indice["role"], verite)
+
+            indice["implique"] = implique
+            indice["innocente"] = innocente
+
+            cartes.append(indice)
+
+    return cartes
+
+
+
+
+
+def analyser(detective,verite) :
+    scores = {}
+
+    for personne in verite["scores_de_base"]:
+        scores[personne] = verite["scores_de_base"][personne]
+
+    cartes = cartes_trouvees(detective, verite)
+
+    for carte in cartes:
+
+        for personne in carte["implique"]:
+
+            if personne in scores:
+                scores[personne] = scores[personne] + 15
+
+        for personne in carte["innocente"]:
+
+            if personne in scores:
+                scores[personne] = scores[personne] - 20
+
+    for personne in scores:
+
+        if scores[personne] > 100:
+            scores[personne] = 100
+
+        elif scores[personne] < 0:
+            scores[personne] = 0
+
+    hypotheses = []
+
+    for personne in scores:
+
+        score = scores[personne]
+
+        if score >= 70:
+            hypotheses.append(personne + " est tres suspect. Concentre tes recherches sur lui.")
+
+        elif score >= 45:
+            hypotheses.append(personne + " est suspect. Tu devrais l'interroger en priorité.")
+
+        elif score <= 10:
+            hypotheses.append(personne + " est presque innocente.")
+
+    detective["hypotheses"] = hypotheses
+
+    return scores
+
+
+
+def afficher_scores(scores):
+
+    personnes = []
+
+    for personne in scores:
+        personnes.append(personne)
+
+    for i in range(len(personnes)):
+        for j in range(i + 1, len(personnes)):
+
+            if scores[personnes[j]] > scores[personnes[i]]:
+                temporaire = personnes[i]
+                personnes[i] = personnes[j]
+                personnes[j] = temporaire
+
+    for personne in personnes:
+        print(personne, ":", scores[personne], "/100")
