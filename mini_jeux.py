@@ -17,3 +17,22 @@ def _normaliser(texte):
     for i in range(len(accents)):
         texte = texte.replace(accents[i], sans_accents[i])
     return texte
+
+def enigme_logique(detective):
+    enigme = _charger_enigme("E01")
+    print(enigme["titre"])
+    print(enigme["question"])
+
+    for i in range(3):
+        reponse = imput("Entrez le code à trois chiffres : ")
+        reponse = _normaliser(reponse)
+        if reponse == enigme:
+            print("Bravo ! La porte est ouverte.")
+            detective["score"] += 10
+            return True
+         print("Code incorrect.")
+
+    print("Vous forcez la porte avec un pied-de-biche.")
+    print("Vous perdez 10 points.")
+    detective["score"] -= 10
+    return False
