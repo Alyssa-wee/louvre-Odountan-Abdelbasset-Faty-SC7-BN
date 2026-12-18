@@ -29,7 +29,7 @@ def charger():
     detective = sauvegarde["detective"]
     contexte = sauvegarde["contexte"]
     verite = sauvegarde["verite"]
-    return detective, contexte, verite
+    return (detective, contexte, verite)
 
 def sauvegarder(detective, contexte, verite):
     date_heure = time.strftime("%d/%m/%Y %H:%M:%S")
