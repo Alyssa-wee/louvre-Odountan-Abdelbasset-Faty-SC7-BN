@@ -20,7 +20,7 @@ def verifier():
     for cle in ["detective", "contexte", "verite"]:
         if cle not in sauvegarde:
             return False
-        if suavegarde[cle] is None:
+        if sauvegarde[cle] is None:
             return False
     return True
 
