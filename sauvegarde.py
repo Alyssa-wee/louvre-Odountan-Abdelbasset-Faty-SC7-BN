@@ -1,5 +1,6 @@
 import os
 import utils
+import time
 
 def verifier():
     fichier = utils.chemin("sauvegarde.json")
@@ -29,3 +30,15 @@ def charger():
     contexte = sauvegarde["contexte"]
     verite = sauvegarde["verite"]
     return (detective, contexte, verite)
+
+def sauvegarder(detective, contexte, verite):
+    date_heure = time.strftime("%d/%m/%Y %H:%M:%S")
+
+    sauvegarde = {
+        "detective": detective,
+        "contexte": contexte,
+        "verite": verite,
+        "sauvegarde_le": date_heure
+    }
+    utils.ecrire_json(sauvegarde,utils.chemin("sauvegarde.json"))
+
