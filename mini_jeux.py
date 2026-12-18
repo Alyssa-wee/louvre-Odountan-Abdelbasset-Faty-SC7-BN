@@ -1,4 +1,5 @@
 import utils
+import random
 
 def _charger_enigme(identifiant):
     enigmes = utils.charger_fichier("enigmes.json")
@@ -93,3 +94,43 @@ def incoherence(detective,verite):
 
     print("La bonne réponse était :", enigme_choisie["bonne_reponse"])
     return False
+
+
+def horaires(detective):
+    enigme = _charger_enigme("E04")
+    evenements = enigme["evenements"]
+    print(enigme["titre"])
+    ordre_correct = ""
+    melange = []
+
+    for evenement in evenements:
+        ordre_correct = ordre_correct + evenement["lettre"]
+        melange.append(evenement)
+
+    random.shuffle(melange)
+
+    for evenement in melange:
+        print(evenement["lettre"], evenement["evenement"])
+
+    reussi = False
+    tentatives = 0
+
+    while tentatives < 3 and not reussi:
+        reponse = input("entrer les lettres dans l'ordre chronologique : ")
+        reponse = reponse.strip().upper().replace(" ", "")
+
+        if reponse == ordre_correct:
+            print("Bravo ! Vous gagnez 10 points.")
+            detective["score"] += 10
+            reussi = True
+        else:
+            print("Mauvaise réponse. Vous perdez 3 points.")
+            detective["score"] -= 3
+            tentatives += 1
+
+        print("Voici la chronologie correcte :")
+
+        for evenement in evenements:
+            print(evenement["heure"], evenement["evenement"])
+
+        return reussi
