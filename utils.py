@@ -1,13 +1,12 @@
-import os
 import json
-#chemin
+
 def chemin(nom):
-    return os.path.join("data",nom)
+    return "data/" + nom
 
 def charger_fichier(nom):
     adresse = chemin(nom)
-    f = open(adresse,"r")
-    f.json.load()
+    f = open(adresse,"r", encoding="utf-8")
+    donnees = json.load(f)
     f.close()
 
 def ecrire_json(donnees,nom):
@@ -18,9 +17,9 @@ def noter_au_journal(message):
     with open("data/journal_enquete.txt", "a") as fichier:
         fichier.write(message + "\n")
 
-def remplacer_rapport(contenue):
+def remplacer_rapport(contenu):
     with open("data/rapport_final.txt", "w") as fichier:
-        fichier.write(contenue)
+        fichier.write(contenu)
 
 def trier(scores):
     liste = []
