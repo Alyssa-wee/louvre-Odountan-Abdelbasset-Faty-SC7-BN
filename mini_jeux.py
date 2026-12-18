@@ -64,7 +64,7 @@ def incoherence(detective,verite):
     enigme_choisie = {}
 
     for version in enigme["versions"]:
-        if enigme["type"] == verite["type_affaire"]:
+        if version["type"] == verite["type_affaire"]:
             enigme_choisie = version
 
     if enigme_choisie == {}:
@@ -72,7 +72,7 @@ def incoherence(detective,verite):
     print(enigme["titre"])
     print(enigme_choisie["question"])
 
-    for lettre in enigme_choisie["question"]:
+    for lettre in enigme_choisie["choix"]:
         print(lettre, enigme_choisie["choix"][lettre])
 
 
@@ -84,12 +84,12 @@ def incoherence(detective,verite):
             reponse = input("Choix invalide. Réessayez : ")
             reponse = reponse.strip().upper()
 
-        if reponse == enigme_choisie["bonne réponse"]:
+        if reponse == enigme_choisie["bonne_réponse"]:
             print("Bravo ! Vous gagnez 10 points.")
             detective["score"] += 10
             return True
         print("Mauvaise réponse. Vous perdez 3 points.")
         detective["score"] -= 3
 
-    print("La bonne réponse était :", enigme_choisie["bonne_réponse"])
+    print("La bonne réponse était :", enigme_choisie["bonne_reponse"])
     return False
