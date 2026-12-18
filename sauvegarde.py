@@ -42,3 +42,12 @@ def sauvegarder(detective, contexte, verite):
     }
     utils.ecrire_json(sauvegarde,utils.chemin("sauvegarde.json"))
 
+
+def effacer():
+    sauvegarde = {
+        "detective": None,
+        "contexte": None,
+        "verite": None,
+        "sauvegarde_le": None
+    }
+    utils.ecrire_json(sauvegarde,utils.chemin("sauvegarde.json"))
