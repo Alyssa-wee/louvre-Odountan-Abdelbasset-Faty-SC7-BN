@@ -124,6 +124,10 @@ def _afficher_etat(detective, verite):
 
 
 def _relever_indice(detective, code, verite):
+    if code in
+
+
+
 
 def _chapitre1(detective, contexte, verite):
 
