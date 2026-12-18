@@ -22,7 +22,7 @@ def remplacer_rapport(contenue):
     with open("data/rapport_final.txt", "w") as fichier:
         fichier.write(contenue)
 
-def trier(score):
+def trier(scores):
     liste = []
     for code in scores:
         liste.append((code, scores[code]))
