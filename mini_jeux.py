@@ -25,14 +25,14 @@ def enigme_logique(detective):
     print(enigme["question"])
 
     for i in range(3):
-        reponse = imput("Entrez le code à trois chiffres : ")
+        reponse = input("Entrez le code à trois chiffres : ")
         reponse = _normaliser(reponse)
 
-        if reponse == enigme:
+        if reponse == enigme["reponse"]:
             print("Bravo ! La porte est ouverte.")
             detective["score"] += 10
             return True
-         print("Code incorrect.")
+        print("Code incorrect.")
 
     print("Vous forcez la porte avec un pied-de-biche.")
     print("Vous perdez 10 points.")
@@ -85,7 +85,7 @@ def incoherence(detective,verite):
             reponse = input("Choix invalide. Réessayez : ")
             reponse = reponse.strip().upper()
 
-        if reponse == enigme_choisie["bonne_réponse"]:
+        if reponse == enigme_choisie["bonne_reponse"]:
             print("Bravo ! Vous gagnez 10 points.")
             detective["score"] += 10
             return True
@@ -117,7 +117,7 @@ def horaires(detective):
 
     while tentatives < 3 and not reussi:
         reponse = input("entrer les lettres dans l'ordre chronologique : ")
-        reponse = reponse.strip().upper().replace(" ", "")
+        reponse = reponse.strip().lower().replace(" ", "")
 
         if reponse == ordre_correct:
             print("Bravo ! Vous gagnez 10 points.")
@@ -128,9 +128,9 @@ def horaires(detective):
             detective["score"] -= 3
             tentatives += 1
 
-        print("Voici la chronologie correcte :")
+    print("Voici la chronologie correcte :")
 
-        for evenement in evenements:
-            print(evenement["heure"], evenement["evenement"])
+    for evenement in evenements:
+        print(evenement["heure"], evenement["evenement"])
 
-        return reussi
+    return reussi
