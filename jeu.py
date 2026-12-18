@@ -1,6 +1,7 @@
 import json
 import random
 import os
+import datetime as dt
 
 
 def entrer():
@@ -124,13 +125,130 @@ def _afficher_etat(detective, verite):
 
 
 def _relever_indice(detective, code, verite):
-    if code in
+
+    if code in choisir_indices(verite["type_affaire"]) :
+        if code not in detective["indices_trouves"]:
+            detective["indices_trouves"].append(code)
+
+
 
 
 
 
 def _chapitre1(detective, contexte, verite):
+    print("-" * 70)
+    print("Detective", detective["nom"], ", il faut venir immediatement !")
+    print("-" * 70)
 
+    print()
+    print("Paris, 8 h 05. Après une nuit froide de mars.")
+    print("Le téléphone sonne : c'est le directeur du musée du Louvre.")
+    print("Detective", detective["prenom"], ", vous devez venir en urgence !", end=" ")
+    print(" Quatre bijoux de grande valeur ont disparu de la  Galerie d'Apollon au cours de la nuit.")
+
+    with open("data/objets_voles.json", "r", encoding="utf-8") as f:
+        objets = json.load(f)
+
+    print()
+    print("Liste des pièces disparues : ")
+
+    total = 0
+    for objet in objets:
+        print("-", objet["id"], "-", objet["nom"], "-", objet["vitrine"], "-", objet["emplacement"], "-", objet["valeur_estimee"], "€")
+        total = total + objet["valeur_estimee"]
+
+    print()
+    print("Valeur totale estimee :", total, "€")
+
+    print()
+    print("Vous gagnez la Galerie d'Apollon : quatre vitrines vides,")
+    print("un sas d'alarme neutralise, et un personnel sous le choc.")
+    print("L'enquete commence.")
+
+    contexte["journal"].append("Decouverte du vol dans la Galerie d'Apollon")
+
+    detective["chapitre"] = 2
+
+    entrer()
 
 
 def _chapitre2(detective, contexte, verite):
+
+
+def _chapitre3(detective, contexte, verite):
+
+
+def _chapitre4(detective, contexte, verite):
+
+
+
+def _chapitre5(detective, contexte, verite):
+
+
+def _chapitre6(detective, contexte, verite):
+
+
+def debuter_enquete(detective):
+
+
+    with open("data/sauvegarde.json", "r", encoding="utf-8") as f:
+        sauvegarde = json.load(f)
+
+
+    if sauvegarde["detective"] != None:
+
+        reponse = input("Une ancienne partie existe. Voulez-vous la reprendre ? (oui/non) : ")
+
+        if reponse == "oui":
+            detective = sauvegarde["detective"]
+            contexte = sauvegarde["contexte"]
+            verite = sauvegarde["verite"]
+
+        else:
+            detective, contexte, verite = generer_partie()
+
+    else:
+        detective, contexte, verite = generer_partie()
+
+
+    #choix chapitre
+    while detective["chapitre"] <= 6:
+
+        if detective["chapitre"] == 1:
+            _chapitre1(detective, contexte, verite)
+
+        elif detective["chapitre"] == 2:
+            _chapitre2(detective, contexte, verite)
+
+        elif detective["chapitre"] == 3:
+            _chapitre3(detective, contexte, verite)
+
+        elif detective["chapitre"] == 4:
+            _chapitre4(detective, contexte, verite)
+
+        elif detective["chapitre"] == 5:
+            _chapitre5(detective, contexte, verite)
+
+        elif detective["chapitre"] == 6:
+            _chapitre6(detective, contexte, verite)
+            detective["chapitre"] = 7
+
+        sauvegarde = {
+            "detective": detective,
+            "contexte": contexte,
+            "verite": verite,
+            "sauvegarde_le": str(dt.datetime.today())
+        }
+
+        with open("data/sauvegarde.json", "w", encoding="utf-8") as f:
+            json.dump(sauvegarde, f, indent=4, ensure_ascii=False)
+
+    sauvegarde = {
+        "detective": None,
+        "contexte": None,
+        "verite": None,
+        "sauvegarde_le": None
+    }
+
+    with open("data/sauvegarde.json", "w", encoding="utf-8") as f:
+        json.dump(sauvegarde, f, indent=4, ensure_ascii=False)
