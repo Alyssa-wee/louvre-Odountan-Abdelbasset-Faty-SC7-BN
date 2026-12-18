@@ -23,15 +23,17 @@ def remplacer_rapport(contenue):
         fichier.write(contenue)
 
 def trier(score):
-    liste = list(score.items())
+    liste = []
+    for code in scores:
+        liste.append((code, scores[code]))
+
     for i in range(len(liste)):
-        for j in range(i + 1, len(liste)):
+        for j in range(i+1, len(liste)):
             if liste[j][1] > liste[i][1]:
                 temp = liste[i]
                 liste[i] = liste[j]
                 liste[j] = temp
     return liste
-
 
 
 
