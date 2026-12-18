@@ -134,7 +134,7 @@ def _relever_indice(detective, code, verite):
 
 
 
-
+#chapitre 1
 def _chapitre1(detective, contexte, verite):
     print("-" * 70)
     print("Detective", detective["nom"], ", il faut venir immediatement !")
@@ -171,8 +171,9 @@ def _chapitre1(detective, contexte, verite):
 
     entrer()
 
-
+#chapitre 2
 def _chapitre2(detective, contexte, verite):
+
 
 
 def _chapitre3(detective, contexte, verite):
