@@ -22,3 +22,10 @@ def verifier():
         if suavegarde[cle] is None:
             return False
     return True
+
+def charger():
+    sauvegarde = utils.charger_fichier("sauvegarde.json")
+    detective = sauvegarde["detective"]
+    contexte = sauvegarde["contexte"]
+    verite = sauvegarde["verite"]
+    return (detective, contexte, verite)
