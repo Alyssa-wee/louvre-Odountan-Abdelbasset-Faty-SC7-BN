@@ -57,3 +57,39 @@ def mots_cles(detective):
         detective["score"] -= 2
     print("La bonne réponse était:", enigme["reponse"])
     return False
+
+
+def incoherence(detective,verite):
+    enigme = _charger_enigme("E03")
+    enigme_choisie = {}
+
+    for version in enigme["versions"]:
+        if enigme["type"] == verite["type_affaire"]:
+            enigme_choisie = version
+
+    if enigme_choisie == {}:
+        return False
+    print(enigme["titre"])
+    print(enigme_choisie["question"])
+
+    for lettre in enigme_choisie["question"]:
+        print(lettre, enigme_choisie["choix"][lettre])
+
+
+    for i in range(3):
+        reponse = input("Votre réponse (A, B ou C) : ")
+        reponse = reponse.strip().upper()
+
+        while reponse not in enigme_choisie["choix"]:
+            reponse = input("Choix invalide. Réessayez : ")
+            reponse = reponse.strip().upper()
+
+        if reponse == enigme_choisie["bonne réponse"]:
+            print("Bravo ! Vous gagnez 10 points.")
+            detective["score"] += 10
+            return True
+        print("Mauvaise réponse. Vous perdez 3 points.")
+        detective["score"] -= 3
+
+    print("La bonne réponse était :", enigme_choisie["bonne_réponse"])
+    return False
