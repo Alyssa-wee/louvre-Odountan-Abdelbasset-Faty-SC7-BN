@@ -1,4 +1,4 @@
-import json
+import utils
 
 def choisir_indices(type_affaire) :
     indices = []
@@ -7,7 +7,7 @@ def choisir_indices(type_affaire) :
     else :
         indices = ["I01", "I02", "I03", "I04", "I05", "I06", "I07"]
         if type_affaire == "mise_en_scene" :
-        indices.append("I08")
+            indices.append("I08")
 
     return indices
 
@@ -15,29 +15,27 @@ def choisir_indices(type_affaire) :
 
 
 def _cibles(role, verite) :
-    implique : []
-    innocente : []
+    implique = []
+    innocente = []
 
-    coupable = verite["coupable principal"]
+    coupable = verite["coupable_principal"]
     complice = verite["complice"]
     piegee = verite["innocente"]
 
     codes_visiteurs = []
-    for visiteur in VISITEURS:
-        codes_visiteurs.append(visiteur["code"])
+    for code in verite["scores_de_base"]:
+        if code[0] == "V"
+        codes_visiteurs.append(code)
 
     if role == "contournement_alarme" or role == "temoignage_contradictoire" :
         if complice != None :
             cible = complice
-
-            else:
+        else:
             cible = coupable
-
         if cible != None:
             implique.append(cible)
 
     elif role == "empreinte_gants" or role == "chronologie_trou":
-
         if coupable != None:
             implique.append(coupable)
 
@@ -73,8 +71,7 @@ def _cibles(role, verite) :
 
 
 def cartes_trouvees(detective, verite) :
-    with open("indices.json", "r", encoding="utf-8") as f:
-        indices = json.load(f)
+    indices = utils.charger_fichier("indices.json")
 
     cartes = []
     for indice in indices :
@@ -138,6 +135,16 @@ def analyser(detective,verite) :
     detective["hypotheses"] = hypotheses
 
     return scores
+
+def afficher_cartes(detective,verite):
+    cartes = cartes_trouvees(detective,verite)
+    for carte in cartes:
+        print("Identifiant :", carte["id"])
+        print("Titre :", carte["titre"])
+        print("Description :", carte["description"])
+        print("Personnes impliquées :", carte["implique"])
+        print("Personnes innocentées :", carte["innocente"])
+        print()
 
 
 
