@@ -8,6 +8,7 @@ def charger_fichier(nom):
     f = open(adresse,"r", encoding="utf-8")
     donnees = json.load(f)
     f.close()
+    return donnees
 
 def ecrire_json(donnees,nom):
     with open(nom, "w") as fichier:
