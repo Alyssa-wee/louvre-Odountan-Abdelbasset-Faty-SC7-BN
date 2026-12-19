@@ -1,14 +1,15 @@
-trouver_personne()
-code=str(input("Saisissez le code de votre personnage : "))
-for i in visiteurs : #on parcours le tuple visiteurs
-    if code==nom[i] :
-        return ("visiteur", nom[i], role[i])
-    else:
-        for i in employes : #o parcours le tuple employes
-            if code==nom[i] :
-                return ("employe", nom[i], role[i])
-            else:
-                return ("None", "None", "None")
+def trouver_personne() :
+    code=str(input("Saisissez le code de votre personnage : "))
+    for element in visiteurs : #on parcours le tuple visiteurs
+        if element[0] == code:
+            return ("visiteur", element [1], element[2])
+        else:
+            for element in employes : #on parcours le tuple employes
+                if element[0] == code:
+                    return ("employe", element [1], element[2])
+                else:
+                    return ("None", "None", "None")
 
 
-def_interroger(detective,code,verité,contexte)
+def interroger(detective,code,verite,contexte):
+    import def trouver_personne():
