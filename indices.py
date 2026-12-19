@@ -24,8 +24,8 @@ def _cibles(role, verite) :
 
     codes_visiteurs = []
     for code in verite["scores_de_base"]:
-        if code[0] == "V"
-        codes_visiteurs.append(code)
+        if code[0] == "V":
+            codes_visiteurs.append(code)
 
     if role == "contournement_alarme" or role == "temoignage_contradictoire" :
         if complice != None :
