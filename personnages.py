@@ -26,4 +26,4 @@ for element in visiteurs:
 for element in visiteurs:
     code= element[0]
     nom = element[1]
-    Codes[code] = nom#Associe les codes aux noms dans le dictionnaire
+    Codes[code] = nom #Associe les codes aux noms dans le dictionnaire
