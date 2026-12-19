@@ -178,20 +178,139 @@ def _chapitre2(detective, contexte, verite):
     print("-" * 70)
 
     print()
+    print("La scène est bouclée, les rubalises sont déployées.")
+    print("Vous examinez attentivement les vitrines :")
+    print("Les serrures V12, V14, V16 et V18 présentent des micro-rayures récentes.")
+    print("Le système d'alarme a été neutralisé de 23 h 52 à 00 h 01.")
+    relever_indice(detective, "I01", verite)
+
+    print()
+    print("[+ Indice I01 ajouté à votre dossier]")
+
+    print()
+    print("Seule une personne connaissant le code de maintenance a pu neutraliser le système d'alarme.")
+
+    print()
+    print("Le directeur vous rejoint près de l'entrée de la galerie."
+    print(" Nous avons sécurisé les lieux et mis les enregistrements à votre disposition. J'espère que les caméras pourront nous aider à identifier la personne responsable.")
+
+    print()
+    print("Vous devez maintenant accéder à la salle des caméras  pour consulter les enregistrements de la nuit.")
+
+    resultat = enigme_logique()
+
+    if resultat == True:
+        print()
+        print("Bravo ! Vous avez trouvé le bon code. La porte de la salle des caméras s'ouvre.")
+
+    else:
+        print()
+        print("Le code est incorrect. Vous êtes obligé de forcer la porte.")
+        detective["score"] = detective["score"] - 10
+        print("Vous perdez 10 points.")
+        print("Malgré cet échec, vous réussissez à accéder aux caméras.")
+
+    print()
+    print("Les enregistrements de la nuit sont copiés. Leur analyse demandera quelques heures.")
+    print("(les images seront disponibles au chapitre 4).")
 
     contexte["journal"].append("Inspection de la Galerie d'Apollon et decouverte de l'alarme neutralisee.")
-
     detective["chapitre"] = 3
-
     entrer()
 
 
 
 def _chapitre3(detective, contexte, verite):
+    print("-" * 70)
+    print("CHAPITRE 3 - INTERROGATOIRES")
+    print("-" * 70)
+
+    with open("data/visiteurs.json", "r", encoding="utf-8") as f:
+        visiteurs = json.load(f)
+
+    with open("data/employes.json", "r", encoding="utf-8") as f:
+        employes = json.load(f)
+
+    with open("data/temoignages.json", "r", encoding="utf-8") as f:
+        temoignages = json.load(f)
+
+    print()
+    print("Sept visiteurs étaient présents au musée durant la nuit :")
+
+    for visiteur in visiteurs:
+        print(visiteur["code"], "-", visiteur["nom"], "(", visiteur["role"], ")")
+
+    print()
+    print("Cinq employés étaient de service :")
+
+    for employe in employes:
+        print(employe["code"], "-", employe["nom"], "(", employe["role"], ")")
+
+    print()
+    print("Interrogez les personnes une à une. Tapez un code pour interroger une personne, 'aide' pour rappeler la liste ou 'suite' pour passer au chapitre suivant.")
+
+    code = ""
+
+    while code != "suite":
+
+        code = input("Code : ")
+        code = code.upper()
+
+        if code == "AIDE":
+            print("Visiteurs : V01 à V07. Employés : E01 à E05.")
+
+        elif code != "SUITE":
+
+            personne_trouvee = False
+
+            for personne in temoignages:
+
+                if code == personne["code"]:
+                    personne_trouvee = True
+
+                    if code not in contexte["interrogatoires"]:
+
+                        print()
+                        print("Vous interrogez", personne["nom"] + ".")
+
+                        if code == verite["coupable"]:
+                            print(personne["nom"], "déclare :", personne["coupable"][0])
+                        else:
+                            print(personne["nom"], "déclare :", personne["innocent"][0])
+
+                        print("(Micro-attitude : le témoin est calme et répond avec précision.)")
+
+                        contexte["interrogatoires"].append(code)
+
+                    else:
+                        print("Cette personne a déjà été interrogée.")
+
+            if personne_trouvee == False:
+                print("Code inconnu. Veuillez saisir un code valide.")
+
+    print()
+    print("Avant de quitter le musée, un gardien vous remet le registre de nuit retrouvé sur une clé USB dans le bureau de la sécurité.")
+
+    relever_indice(detective, "I03", verite)
+    print("[+ Indice I03 ajouté à votre dossier]")
+
+    print()
+    resultat = mots_cles(detective)
+
+    if resultat == True:
+        relever_indice(detective, "I04", verite)
+        print("[+ Indice I04 ajouté à votre dossier]")
+    else:
+        print("Le registre reste inexploitable pour le moment.")
+
+    relever_indice(detective, "I05", verite)
+    print("[+ Indice I05 ajouté à votre dossier]")
+
 
     contexte["journal"].append("Inspection de la Galerie d'Apollon et decouverte de l'alarme neutralisee.")
-
     detective["chapitre"] = 4
+    entrer()
+
 
 
 def _chapitre4(detective, contexte, verite):
