@@ -23,7 +23,7 @@ for element in visiteurs:
     code = element[0]
     nom = element[1]
     Codes[code] = nom #Associe les codes aux noms dans le dictionnaire
-for element in visiteurs:
+for element in employes:
     code= element[0]
     nom = element[1]
     Codes[code] = nom #Associe les codes aux noms dans le dictionnaire
