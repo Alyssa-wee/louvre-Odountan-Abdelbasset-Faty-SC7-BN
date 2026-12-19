@@ -165,3 +165,13 @@ def afficher_scores(scores):
 
     for personne in personnes:
         print(personne, ":", scores[personne], "/100")
+
+
+def afficher_cartes(detective, verite):
+    cartes = cartes_trouvees(detective, verite)
+
+    for carte in cartes:
+        print("Indice :", carte["titre"])
+        print(carte["texte"])
+        print("Personnes impliquées :", carte["implique"])
+        print("Personnes innocentes :", carte["innocente"])
