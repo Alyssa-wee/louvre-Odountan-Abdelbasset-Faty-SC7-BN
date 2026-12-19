@@ -1,7 +1,6 @@
 import utils
 
 def choisir_indices(type_affaire) :
-    indices = []
     if type_affaire == "faux_vol" :
         indices = ["I01", "I07", "I09", "I10"]
     else :
@@ -136,15 +135,6 @@ def analyser(detective,verite) :
 
     return scores
 
-def afficher_cartes(detective,verite):
-    cartes = cartes_trouvees(detective,verite)
-    for carte in cartes:
-        print("Identifiant :", carte["id"])
-        print("Titre :", carte["titre"])
-        print("Description :", carte["description"])
-        print("Personnes impliquées :", carte["implique"])
-        print("Personnes innocentées :", carte["innocente"])
-        print()
 
 
 
@@ -174,4 +164,4 @@ def afficher_cartes(detective, verite):
         print("Indice :", carte["titre"])
         print(carte["texte"])
         print("Personnes impliquées :", carte["implique"])
-        print("Personnes innocentes :", carte["innocente"])
+        print("Personnes innocentées :", carte["innocente"])
