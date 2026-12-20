@@ -29,5 +29,9 @@ def main():
     titre()
 
     print(f"Bonne chance Detective {detective['nom']}")
+    print()
     jeu.debuter_enquete(detective)
-main()
+
+
+if __name__ == "__main__":
+    main()

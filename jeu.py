@@ -21,7 +21,7 @@ def _generer_partie():
     with open("data/employes.json", "r", encoding="utf-8") as f:
         employes = json.load(f)
 
-    with open("data/objets_voles.json", "r", encoding="utf-8") as f:
+    with open("data/objects_voles.json", "r", encoding="utf-8") as f:
         objets = json.load(f)
 
     types = ["voleur_unique", "voleur_complice",
@@ -88,7 +88,7 @@ def _generer_partie():
 
 def _afficher_etat(detective, verite):
     print()
-    print("       Etat de l'enquête :          ")
+    print("Etat de l'enquête :")
 
     print("Chapitre :", detective["chapitre"])
 
@@ -118,9 +118,7 @@ def _afficher_etat(detective, verite):
 
     print()
     disponibles = indices.choisir_indices(verite["type_affaire"])
-    print("Indices trouves (", len(detective["indices_trouves"]),
-          "/", len(disponibles), ") :")
-
+    print("Indices trouves (", len(detective["indices_trouves"]), "/", len(disponibles), ") :")
     for indice in detective["indices_trouves"]:
         print(indice, ",", end=" ")
 
@@ -149,10 +147,10 @@ def _chapitre1(detective, contexte, verite):
     print()
     print("Paris, 8 h 05. Après une nuit froide de mars.")
     print("Le téléphone sonne : c'est le directeur du musée du Louvre.")
-    print("Detective", detective["nom"], ", vous devez venir en urgence !", end=" ")
+    print("Detective", detective["nom"], ", vous devez venir en urgence !")
     print(" Quatre bijoux de grande valeur ont disparu de la  Galerie d'Apollon au cours de la nuit.")
 
-    with open("data/objets_voles.json", "r", encoding="utf-8") as f:
+    with open("data/objects_voles.json", "r", encoding="utf-8") as f:
         objets = json.load(f)
 
     print()
