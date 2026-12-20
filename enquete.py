@@ -2,13 +2,13 @@ def trouver_personne() :
     code=str(input("Saisissez le code de votre personnage : "))
     for element in visiteurs : #on parcours le tuple visiteurs
         if element[0] == code:
-            return "visiteur", element [1], element[2]
+            return ("visiteur", element [1], element[2])#est un tuple
         else:
             for element in employes : #on parcours le tuple employes
                 if element[0] == code:
-                    return "employe", element [1], element[2]
+                    return ("employe", element [1], element[2])#est un tuple
                 else:
-                    return "None", "None", "None"
+                    return ("None", "None", "None")#est un tuple
 
 
 def interroger(detective,code,verite,contexte):
@@ -24,13 +24,13 @@ def interroger(detective,code,verite,contexte):
         donnees2=json.load(f2)
     for element in donnnes2:
         if "id"=="E03":
-            if code =="voleur_unique":
-                return statut == "coupable principal"
+            if "type" =="voleur_unique":
+                print (statut == "coupable principal")
             else:
-                if code =="voleur_complice":
-                    return statut == "complice"
+                if "type" =="voleur_complice":
+                    print (statut == "complice")
         else:
-            return("innoncent" )
+            print ("innoncent")
     import random
     import json
     with open("temoignage.json","r",encoding='utf-8') as f:
@@ -58,3 +58,4 @@ def interroger(detective,code,verite,contexte):
         personnes_interroges.apend(code)
         return personnes_interroges
         detective = detective + 5
+        print ("score_detective",detective)
