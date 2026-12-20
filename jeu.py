@@ -1,6 +1,5 @@
 import json
 import random
-import datetime as dt
 import indices
 import mini_jeux
 import enquete
@@ -30,21 +29,21 @@ def _generer_partie():
 
     type_affaire = random.choice(types)
 
-    #2
+
     coupable = None
 
     if type_affaire != "faux_vol":
         visiteur = random.choice(visiteurs)
         coupable = visiteur["code"]
 
-    #3
+
     complice = None
 
     if type_affaire == "voleur_complice":
         employe = random.choice(employes)
         complice = employe["code"]
 
-    #4
+
     innocent = None
 
     if type_affaire == "mise_en_scene":
@@ -56,7 +55,7 @@ def _generer_partie():
 
         innocent = visiteur["code"]
 
-    #5
+
     scores = {}
 
     for visiteur in visiteurs:
@@ -116,7 +115,7 @@ def _afficher_etat(detective, verite):
 
     print()
 
-    # Afficher les indices trouves
+
     print()
     disponibles = indices.choisir_indices(verite["type_affaire"])
     print("Indices trouves (", len(detective["indices_trouves"]),
@@ -141,7 +140,7 @@ def _relever_indice(detective, code, verite):
 
 
 
-#chapitre 1
+
 def _chapitre1(detective, contexte, verite):
     print("-" * 70)
     print("CHAPITRE 1 - DECOUVERTE DU VOL")
@@ -178,7 +177,7 @@ def _chapitre1(detective, contexte, verite):
 
     entrer()
 
-#chapitre 2
+
 def _chapitre2(detective, contexte, verite):
     print("-" * 70)
     print("CHAPITRE 2 - INSPECTION DE LA SCENE")
@@ -301,20 +300,12 @@ def _chapitre6(detective, contexte, verite):
 
 
 def debuter_enquete(detective):
-
-
-    with open("data/sauvegarde.json", "r", encoding="utf-8") as f:
-        sauvegarde = json.load(f)
-
-
-    if sauvegarde["detective"] != None:
-
+    if sauvegarde.verifier():
         reponse = input("Une ancienne partie existe. Voulez-vous la reprendre ? (oui/non) : ")
+        reponse = reponse.strip().lower()
 
         if reponse == "oui":
-            detective = sauvegarde["detective"]
-            contexte = sauvegarde["contexte"]
-            verite = sauvegarde["verite"]
+            detective, contexte, verite = sauvegarde.charger()
             _afficher_etat(detective, verite)
 
         else:
@@ -325,8 +316,6 @@ def debuter_enquete(detective):
         contexte = {"interroges": []}
         verite = _generer_partie()
 
-
-    #choix chapitre
     while detective["chapitre"] <= 3:
 
         if detective["chapitre"] == 1:
@@ -348,28 +337,6 @@ def debuter_enquete(detective):
             _chapitre6(detective, contexte, verite)
             detective["chapitre"] = 7
 
+        sauvergarde.sauvegarder(detective, contexte, verite)
 
 
-
-
-
-        sauvegarde = {
-            "detective": detective,
-            "contexte": contexte,
-            "verite": verite,
-            "sauvegarde_le": str(dt.datetime.today())
-        }
-
-        with open("data/sauvegarde.json", "w", encoding="utf-8") as f:
-            json.dump(sauvegarde, f, indent=4, ensure_ascii=False)
-    return
-
-    sauvegarde = {
-        "detective": None,
-        "contexte": None,
-        "verite": None,
-        "sauvegarde_le": None
-    }
-
-    with open("data/sauvegarde.json", "w", encoding="utf-8") as f:
-        json.dump(sauvegarde, f, indent=4, ensure_ascii=False)
