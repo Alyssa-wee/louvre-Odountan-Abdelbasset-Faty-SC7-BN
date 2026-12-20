@@ -1,7 +1,7 @@
 import json
 
 def _lire_personnages(nom_fichier):
-    with open("data/" + nom_fichier, "r" encoding='utf-8') as f:
+    with open("data/" + nom_fichier, "r", encoding='utf-8') as f:
         donnees = json.load(f)
 
     personnages = ()
