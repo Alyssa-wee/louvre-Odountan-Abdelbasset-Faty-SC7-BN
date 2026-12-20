@@ -1,29 +1,28 @@
-def lire_personnages(visiteur):
-    import json
-    with open("visiteurs.json","r", encoding='utf-8') as f1:
-        donnees1 = json.load(f1)
-        visiteurs = () #premier tuple vide
-    for element in donnees1 :#parcourir chaque element du dictionnaire
-        t1[element]= (element["code"], element["nom"], element ["role"]) #tuple de chaques personnages de visiteur.json
-        visiteurs = visiteurs + (t1,)
+import json
 
-def lire_personnages(employes):
-    import json
-    with open("employes.json","r", encoding='utf-8') as f2:
-        donnees2 = json.load(f2)
-        employes = () #deuxieme tuple vide
-    for element in donnees2 : #parcourir chaque element du dictionnaire
-        t2[element] = (element["code"], element ["nom"], elment["role"]) #tuple de chaques personnages de employes.json
-        employes = employes + (t2,)
+def _lire_personnages(nom_fichier):
+    with open("data/" + nom_fichier, "r" encoding='utf-8') as f:
+        donnees = json.load(f)
 
-    personnages = visiteurs + employes #tuple global contenant le tuple de visiteur.json et le tuple de employes.json
+    personnages = ()
 
-Codes = {} #dictionnaire vide
-for element in visiteurs:
+    for element in donnees:
+        t = (element["code"], element["nom"], element ["role"])
+        personnages = personnages + (t,)
+
+    return personnages
+
+VISITEURS = _lire_personnages("visiteurs.json")
+EMPLOYES = _lire_personnages("employes.json")
+
+CODES = {}
+
+for element in VISITEURS:
     code = element[0]
     nom = element[1]
-    Codes[code] = nom #Associe les codes aux noms dans le dictionnaire
-for element in employes:
-    code= element[0]
+    CODES[code] = nom
+
+for element in EMPLOYES:
+    code = element[0]
     nom = element[1]
-    Codes[code] = nom #Associe les codes aux noms dans le dictionnaire
+    CODES[code] = nom
