@@ -46,7 +46,7 @@ def interroger(detective,code,verite,contexte):
     else:
         micro_attitude = "nerveux"
 
-    x = random.randit(1,10)
+    x = random.randint(1,10)
 
     if x <= 3:
         if micro_attitude == "calme":
