@@ -327,6 +327,6 @@ def debuter_enquete(detective):
         elif detective["chapitre"] == 3:
             _chapitre3(detective, contexte, verite)
 
-        sauvergarde.sauvegarder(detective, contexte, verite)
+        sauvegarde.sauvegarder(detective, contexte, verite)
 
 
