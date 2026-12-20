@@ -1,7 +1,10 @@
 import json
 import random
-import os
 import datetime as dt
+import indices
+import mini_jeux
+import enquete
+import utils
 
 
 def entrer():
@@ -56,10 +59,10 @@ def _generer_partie():
     scores = {}
 
     for visiteur in visiteurs:
-        scores[visiteur["code"]] = random.randint(0, 100)
+        scores[visiteur["code"]] = random.randint(5, 30)
 
     for employe in employes:
-        scores[employe["code"]] = random.randint(0, 100)
+        scores[employe["code"]] = random.randint(5, 30)
 
     total = 0
 
@@ -70,7 +73,7 @@ def _generer_partie():
         "coupable_principal": coupable,
         "complice": complice,
         "type_affaire": type_affaire,
-        "innocent": innocent,
+        "innocente": innocent,
         "vol_au_depart": total,
         "scores_de_base": scores
     }
@@ -114,7 +117,9 @@ def _afficher_etat(detective, verite):
 
     # Afficher les indices trouves
     print()
-    print("Indices trouves (", len(detective["indices_trouves"]), "/7) :")
+    disponibles = indices.choisir_indices(verite["type_affaire"])
+    print("Indices trouves (", len(detective["indices_trouves"]),
+          "/", len(disponibles), ") :")
 
     for indice in detective["indices_trouves"]:
         print(indice, ",", end=" ")
@@ -126,9 +131,10 @@ def _afficher_etat(detective, verite):
 
 def _relever_indice(detective, code, verite):
 
-    if code in choisir_indices(verite["type_affaire"]) :
+    if code in indices.choisir_indices(verite["type_affaire"]) :
         if code not in detective["indices_trouves"]:
             detective["indices_trouves"].append(code)
+            print("[+ indice", code, "ajouté à votre dossier]")
 
 
 
@@ -143,7 +149,7 @@ def _chapitre1(detective, contexte, verite):
     print()
     print("Paris, 8 h 05. Après une nuit froide de mars.")
     print("Le téléphone sonne : c'est le directeur du musée du Louvre.")
-    print("Detective", detective["prenom"], ", vous devez venir en urgence !", end=" ")
+    print("Detective", detective["nom"], ", vous devez venir en urgence !", end=" ")
     print(" Quatre bijoux de grande valeur ont disparu de la  Galerie d'Apollon au cours de la nuit.")
 
     with open("data/objets_voles.json", "r", encoding="utf-8") as f:
@@ -165,7 +171,7 @@ def _chapitre1(detective, contexte, verite):
     print("un sas d'alarme neutralise, et un personnel sous le choc.")
     print("L'enquete commence.")
 
-    contexte["journal"].append("Decouverte du vol dans la Galerie d'Apollon")
+    utils.noter_au_journal("Decouverte du vol dans la Galerie d'Apollon")
 
     detective["chapitre"] = 2
 
@@ -182,22 +188,20 @@ def _chapitre2(detective, contexte, verite):
     print("Vous examinez attentivement les vitrines :")
     print("Les serrures V12, V14, V16 et V18 présentent des micro-rayures récentes.")
     print("Le système d'alarme a été neutralisé de 23 h 52 à 00 h 01.")
-    relever_indice(detective, "I01", verite)
+    _relever_indice(detective, "I01", verite)
 
-    print()
-    print("[+ Indice I01 ajouté à votre dossier]")
 
     print()
     print("Seule une personne connaissant le code de maintenance a pu neutraliser le système d'alarme.")
 
     print()
-    print("Le directeur vous rejoint près de l'entrée de la galerie."
+    print("Le directeur vous rejoint près de l'entrée de la galerie.")
     print(" Nous avons sécurisé les lieux et mis les enregistrements à votre disposition. J'espère que les caméras pourront nous aider à identifier la personne responsable.")
 
     print()
     print("Vous devez maintenant accéder à la salle des caméras  pour consulter les enregistrements de la nuit.")
 
-    resultat = enigme_logique()
+    resultat = mini_jeux.enigme_logique(detective)
 
     if resultat == True:
         print()
@@ -206,15 +210,13 @@ def _chapitre2(detective, contexte, verite):
     else:
         print()
         print("Le code est incorrect. Vous êtes obligé de forcer la porte.")
-        detective["score"] = detective["score"] - 10
-        print("Vous perdez 10 points.")
         print("Malgré cet échec, vous réussissez à accéder aux caméras.")
 
     print()
     print("Les enregistrements de la nuit sont copiés. Leur analyse demandera quelques heures.")
     print("(les images seront disponibles au chapitre 4).")
 
-    contexte["journal"].append("Inspection de la Galerie d'Apollon et decouverte de l'alarme neutralisee.")
+    utils.noter_au_journal("Inspection de la Galerie d'Apollon et decouverte de l'alarme neutralisee.")
     detective["chapitre"] = 3
     entrer()
 
@@ -251,10 +253,10 @@ def _chapitre3(detective, contexte, verite):
 
     code = ""
 
-    while code != "suite":
+    while code != "SUITE":
 
         code = input("Code : ")
-        code = code.upper()
+        code = code.strip().upper()
 
         if code == "AIDE":
             print("Visiteurs : V01 à V07. Employés : E01 à E05.")
@@ -291,36 +293,37 @@ def _chapitre3(detective, contexte, verite):
     print()
     print("Avant de quitter le musée, un gardien vous remet le registre de nuit retrouvé sur une clé USB dans le bureau de la sécurité.")
 
-    relever_indice(detective, "I03", verite)
-    print("[+ Indice I03 ajouté à votre dossier]")
+    _relever_indice(detective, "I03", verite)
+
 
     print()
-    resultat = mots_cles(detective)
+    resultat = mini_jeux.mots_cles(detective)
 
     if resultat == True:
-        relever_indice(detective, "I04", verite)
-        print("[+ Indice I04 ajouté à votre dossier]")
+        _relever_indice(detective, "I04", verite)
     else:
         print("Le registre reste inexploitable pour le moment.")
 
-    relever_indice(detective, "I05", verite)
-    print("[+ Indice I05 ajouté à votre dossier]")
+    _relever_indice(detective, "I05", verite)
 
 
-    contexte["journal"].append("Inspection de la Galerie d'Apollon et decouverte de l'alarme neutralisee.")
+    utils.noter_au_journal("Interrogatoires terminés et analyse du registre de présence.")
     detective["chapitre"] = 4
     entrer()
 
 
 
 def _chapitre4(detective, contexte, verite):
+    return
 
 
 
 def _chapitre5(detective, contexte, verite):
+    return
 
 
 def _chapitre6(detective, contexte, verite):
+    return
 
 
 def debuter_enquete(detective):
@@ -338,16 +341,19 @@ def debuter_enquete(detective):
             detective = sauvegarde["detective"]
             contexte = sauvegarde["contexte"]
             verite = sauvegarde["verite"]
+            _afficher_etat(detective, verite)
 
         else:
-            detective, contexte, verite = generer_partie()
+            contexte = {"interroges": []}
+            verite = _generer_partie()
 
     else:
-        detective, contexte, verite = generer_partie()
+        contexte = {"interroges": []}
+        verite = _generer_partie()
 
 
     #choix chapitre
-    while detective["chapitre"] <= 6:
+    while detective["chapitre"] <= 3:
 
         if detective["chapitre"] == 1:
             _chapitre1(detective, contexte, verite)
@@ -368,6 +374,11 @@ def debuter_enquete(detective):
             _chapitre6(detective, contexte, verite)
             detective["chapitre"] = 7
 
+
+
+
+
+
         sauvegarde = {
             "detective": detective,
             "contexte": contexte,
@@ -377,6 +388,7 @@ def debuter_enquete(detective):
 
         with open("data/sauvegarde.json", "w", encoding="utf-8") as f:
             json.dump(sauvegarde, f, indent=4, ensure_ascii=False)
+    return
 
     sauvegarde = {
         "detective": None,
