@@ -1,60 +1,72 @@
-def trouver_personne() :
-    code=str(input("Saisissez le code de votre personnage : "))
-    for element in visiteurs : #on parcours le tuple visiteurs
-        if element[0] == code:
-            return "visiteur", element [1], element[2]
-        else:
-            for element in employes : #on parcours le tuple employes
-                if element[0] == code:
-                    return "employe", element [1], element[2]
-                else:
-                    return "None", "None", "None"
+import json
+import random
+
+def trouver_personne(code) :
+    with open("data/visiteurs.json","r", encoding='utf-8') as f:
+        visiteurs=json.load(f)
+    with open("data/employes.json","r", encoding='utf-8') as f:
+        employes =json.load(f)
+    for element in visiteurs:
+        if element["code"]== code:
+            return "visiteur", element["nom"], element["role"]
+    for element in employes:
+        if element["code"]== code:
+            return "employe", element["nom"], element["role"]
+
+    return None, None, None
 
 
 def interroger(detective,code,verite,contexte):
-    code=trouver_personne()
-    import json
-    with open("temoignage.json","r", encoding='utf-8') as f:
-        donnees=json.load(f)
-    for element in donnees:
-        if element["code"]==code:
-            donnees=True
+    categorie, nom , role = trouver_personne(code)
 
-    with open("enigmes.json","r", encoding='utf-8') as f2:
-        donnees2=json.load(f2)
-    for element in donnnes2:
-        if "id"=="E03":
-            if code =="voleur_unique":
-                return statut == "coupable principal"
-            else:
-                if code =="voleur_complice":
-                    return statut == "complice"
-        else:
-            return("innoncent" )
-    import random
-    import json
-    with open("temoignage.json","r",encoding='utf-8') as f:
-        temoignages = json.load(f)
-        for element in temoignages:
-            if statut == "coupable principal" or statut == "complice":
-                return random.choice(personnage["coupable"])
-            else:
-                return random.choice(personnage["innoncent"])
-        if statut == "innocent":
-            micro_attitude1 = "calme"
-        if statut == "coupable":
-            micro_attitude2 = "nerveux"
-        x=random.radint(1,10)
-        if x <= 3:
-            micro_attitude1, micro_attitude2 = micro_attitude2, micro_attitude1
-        print("temoignage :", temoignages)
-        print("micro_attitude :", micro_attitude)
+    if categorie == None:
+        print("Code inconnu. Veuillez saisir un code valide.")
+        return
 
-    peronnes_interroges=[]
-    detective = 0 #score du detective
-    if code in personnes_interroges and code in visiteurs: #on utilise le tuple visiteurs
-        return personnes_interroges
+    with open("data/temoignage.json","r", encoding='utf-8') as f:
+        temoignages =json.load(f)
+    if code == verite["coupable_principale"] or code == verite["complice"]:
+        statut = "coupable"
     else:
-        personnes_interroges.apend(code)
-        return personnes_interroges
-        detective = detective + 5
+        statut = "innocent"
+
+    temoignage = None
+
+    for element in temoignages:
+        if element["code"] == code:
+            if statut == "coupable":
+                temoignage = random.choice(element["coupable"])
+            else:
+                temoignage = random.choice(element["innocent"])
+    if temoignage == None:
+        print("Temoignage indisponible.")
+        return
+    if statut == "innocent":
+        micro_attitude = "calme"
+    else:
+        micro_attitude = "nerveux"
+
+    x = random.randit(1,10)
+
+    if x <= 3:
+        if micro_attitude == "calme":
+            micro_attitude = "nerveux"
+        else:
+            micro_attitude = "calme"
+
+    print()
+    print("Vous interrogez", nom + ",", role, "(présent(e) hier soir).")
+    print(nom, "déclare : «", temoignage, "»")
+
+    if micro_attitude == "calme":
+        print("(Micro-attitude : le témoin est calme et répond avec précision.)")
+    else:
+        print("Micro-attitude : le témoin semble nerveux et hésitant.)")
+
+    if code not in contexte["interroges"]:
+        contexte["interroges"].append(code)
+        detective["score"] = detective["score"] + 5
+
+    if categorie == "visiteur":
+        if code not in detective["suspects_identifies"]:
+            detective["suspects_identifies"].append(code)
