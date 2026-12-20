@@ -341,6 +341,7 @@ def debuter_enquete(detective):
             detective = sauvegarde["detective"]
             contexte = sauvegarde["contexte"]
             verite = sauvegarde["verite"]
+            _afficher_etat(detective, verite)
 
         else:
             contexte = {"interroges": []}
