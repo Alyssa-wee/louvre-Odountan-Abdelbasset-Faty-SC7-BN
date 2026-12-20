@@ -23,9 +23,9 @@ def interroger(detective,code,verite,contexte):
         print("Code inconnu. Veuillez saisir un code valide.")
         return
 
-    with open("data/temoignage.json","r", encoding='utf-8') as f:
+    with open("data/temoignages.json","r", encoding='utf-8') as f:
         temoignages =json.load(f)
-    if code == verite["coupable_principale"] or code == verite["complice"]:
+    if code == verite["coupable_principal"] or code == verite["complice"]:
         statut = "coupable"
     else:
         statut = "innocent"
@@ -61,7 +61,7 @@ def interroger(detective,code,verite,contexte):
     if micro_attitude == "calme":
         print("(Micro-attitude : le témoin est calme et répond avec précision.)")
     else:
-        print("Micro-attitude : le témoin semble nerveux et hésitant.)")
+        print("(Micro-attitude : le témoin semble nerveux et hésitant.)")
 
     if code not in contexte["interroges"]:
         contexte["interroges"].append(code)
