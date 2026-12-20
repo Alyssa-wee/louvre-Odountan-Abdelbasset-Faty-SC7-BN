@@ -233,8 +233,6 @@ def _chapitre3(detective, contexte, verite):
     with open("data/employes.json", "r", encoding="utf-8") as f:
         employes = json.load(f)
 
-    with open("data/temoignages.json", "r", encoding="utf-8") as f:
-        temoignages = json.load(f)
 
     print()
     print("Sept visiteurs étaient présents au musée durant la nuit :")
@@ -262,33 +260,8 @@ def _chapitre3(detective, contexte, verite):
             print("Visiteurs : V01 à V07. Employés : E01 à E05.")
 
         elif code != "SUITE":
+            enquete.interroger(detective, code, verite, contexte)
 
-            personne_trouvee = False
-
-            for personne in temoignages:
-
-                if code == personne["code"]:
-                    personne_trouvee = True
-
-                    if code not in contexte["interrogatoires"]:
-
-                        print()
-                        print("Vous interrogez", personne["nom"] + ".")
-
-                        if code == verite["coupable"]:
-                            print(personne["nom"], "déclare :", personne["coupable"][0])
-                        else:
-                            print(personne["nom"], "déclare :", personne["innocent"][0])
-
-                        print("(Micro-attitude : le témoin est calme et répond avec précision.)")
-
-                        contexte["interrogatoires"].append(code)
-
-                    else:
-                        print("Cette personne a déjà été interrogée.")
-
-            if personne_trouvee == False:
-                print("Code inconnu. Veuillez saisir un code valide.")
 
     print()
     print("Avant de quitter le musée, un gardien vous remet le registre de nuit retrouvé sur une clé USB dans le bureau de la sécurité.")
