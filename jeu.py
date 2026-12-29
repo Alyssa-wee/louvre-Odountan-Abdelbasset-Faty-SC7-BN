@@ -412,7 +412,58 @@ def _chapitre4(detective, contexte, verite):
 
 
 def _chapitre5(detective, contexte, verite):
+    def _chapitre5(detective, contexte, verite):
 
+        print("-" * 70)
+        print("CHAPITRE 5 - RECONSTITUTION CHRONOLOGIQUE")
+        print("-" * 70)
+
+        print()
+        print("Les journaux techniques de la nuit sont enfin exploitables.")
+        print("Reconstituez le déroulé des faits pour comprendre la mécanique du vol.")
+
+
+        resultat = mini_jeux.horaires(detective)
+
+        if resultat == True:
+
+            print()
+            print("Bravo ! Vous avez reconstitué correctement la chronologie.")
+
+            if "I07" not in detective["indices_trouves"]:
+                detective["indices_trouves"].append("I07")
+                print("[+ Indice I07 ajouté à votre dossier]")
+
+            if verite["type_affaire"] == "faux_vol":
+                if "I09" not in detective["indices_trouves"]:
+                    detective["indices_trouves"].append("I09")
+                    print("[+ Indice I09 ajouté à votre dossier]")
+
+        else:
+            print()
+            print("La chronologie proposée est incorrecte.")
+            print("Aucun nouvel indice n'est ajouté.")
+
+        print()
+        print("Vous consultez maintenant les cartes d'indices de votre dossier.")
+
+        with open("data/indices.json", "r", encoding="utf-8") as f:
+            indices = json.load(f)
+
+        for indice in indices:
+            if indice["id"] in detective["indices_trouves"]:
+                print()
+                print(indice["titre"])
+                print(indice["texte"])
+
+        print()
+        print("Votre dossier est maintenant complété.")
+        print("Vous êtes prêt à passer à l'accusation finale.")
+
+        utils.noter_au_journal("Reconstitution chronologique de la nuit du vol.")
+        detective["chapitre"] = 6
+
+        entrer()
 
 
 def _chapitre6(detective, contexte, verite):
