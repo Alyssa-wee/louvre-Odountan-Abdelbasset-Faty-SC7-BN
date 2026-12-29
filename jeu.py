@@ -467,7 +467,153 @@ def _chapitre5(detective, contexte, verite):
 
 
 def _chapitre6(detective, contexte, verite):
-    return
+
+    print("-" * 70)
+    print("CHAPITRE 6 - ACCUSATION FINALE")
+    print("-" * 70)
+
+    if verite["type_affaire"] == "faux_vol":
+        if "I10" not in detective["indices_trouves"]:
+            detective["indices_trouves"].append("I10")
+
+    scores = {}
+
+    for code in verite["scores_de_base"]:
+        scores[code] = verite["scores_de_base"][code]
+
+    for indice in detective["indices_trouves"]:
+
+        if indice == "I01":
+            if verite["complice"] != None:
+                scores[verite["complice"]] = scores[verite["complice"]] + 15
+            elif verite["coupable principal"] != None:
+                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+
+        elif indice == "I02":
+            if verite["coupable principal"] != None:
+                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+
+        elif indice == "I05":
+            if verite["complice"] != None:
+                scores[verite["complice"]] = scores[verite["complice"]] + 15
+            elif verite["coupable principal"] != None:
+                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+
+        elif indice == "I06":
+            if verite["coupable principal"] != None:
+                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+
+            if verite["type_affaire"] == "mise_en_scene":
+                if verite["innocente"] != None:
+                    scores[verite["innocente"]] = scores[verite["innocente"]] + 15
+
+        elif indice == "I08":
+            if verite["type_affaire"] == "mise_en_scene":
+                if verite["innocente"] != None:
+                    scores[verite["innocente"]] = scores[verite["innocente"]] + 15
+
+    for code in scores:
+        if scores[code] > 100:
+            scores[code] = 100
+
+        if scores[code] < 0:
+            scores[code] = 0
+
+    with open("data/visiteurs.json", "r", encoding="utf-8") as f:
+        visiteurs = json.load(f)
+
+    with open("data/employes.json", "r", encoding="utf-8") as f:
+        employes = json.load(f)
+
+    print()
+    print("Scores de suspicion (sur 100) : ")
+
+    scores_affiches = {}
+
+    for code in scores:
+        scores_affiches[code] = scores[code]
+
+    while len(scores_affiches) > 0:
+
+        maximum = -1
+        code_maximum = ""
+
+        for code in scores_affiches:
+            if scores_affiches[code] > maximum:
+                maximum = scores_affiches[code]
+                code_maximum = code
+
+        for personne in visiteurs:
+            if personne["code"] == code_maximum:
+                print(personne["nom"], maximum)
+
+        for personne in employes:
+            if personne["code"] == code_maximum:
+                print(personne["nom"], maximum)
+
+        del scores_affiches[code_maximum]
+
+    print()
+    print("Le procureur attend votre mandat. Qui est le coupable ?")
+    print("Codes : V01 à V07 ou 'aucun'.")
+
+    coupable = ""
+    valide = False
+
+    while valide == False:
+
+        coupable = input("Coupable (V01 à V07, ou 'aucun') : ")
+        coupable = coupable.strip().upper()
+
+        if coupable == "AUCUN":
+            valide = True
+
+        else:
+            for visiteur in visiteurs:
+                if visiteur["code"] == coupable:
+                    valide = True
+
+            if valide == False:
+                print("Code inconnu. Veuillez recommencer.")
+
+    complice = "aucun"
+
+    if coupable != "AUCUN":
+
+        print()
+        print("Désignez un éventuel complice.")
+        print("Codes : E01 à E05 ou 'aucun'.")
+
+        valide = False
+
+        while valide == False:
+
+            complice = input("Complice (E01 à E05, ou 'aucun') : ")
+            complice = complice.strip().upper()
+
+            if complice == "AUCUN":
+                valide = True
+
+            else:
+                for employe in employes:
+                    if employe["code"] == complice:
+                        valide = True
+
+                if valide == False:
+                    print("Code inconnu. Veuillez recommencer.")
+
+    if coupable == "AUCUN":
+        coupable = "aucun"
+
+    if complice == "AUCUN":
+        complice = "aucun"
+
+    _conclure(detective, contexte, verite, coupable, complice)
+
+
+def _conclure(detective, contexte, verite, code_accuse, code_complice):
+
+
 
 
 def debuter_enquete(detective):
