@@ -285,12 +285,134 @@ def _chapitre3(detective, contexte, verite):
 
 
 def _chapitre4(detective, contexte, verite):
-    return
+
+    print("-" * 70)
+    print("CHAPITRE 4 - ANALYSE DES INDICES")
+    print("-" * 70)
+
+    print()
+    print("Le laboratoire et le service vidéo viennent de terminer leurs analyses.")
+    print("De nouveaux éléments viennent compléter votre dossier.")
+
+    _relever_indice(detective, "I02", verite)
+    _relever_indice(detective, "I06", verite)
+
+    if verite["type_affaire"] == "mise_en_scene":
+        _relever_indice(detective, "I08", verite)
+
+    if "I02" not in detective["indices_trouves"]:
+        detective["indices_trouves"].append("I02")
+
+    if "I06" not in detective["indices_trouves"]:
+        detective["indices_trouves"].append("I06")
+
+    if verite["type_affaire"] == "mise_en_scene":
+        if "I08" not in detective["indices_trouves"]:
+            detective["indices_trouves"].append("I08")
+
+
+
+    print()
+    print("Vous examinez maintenant les cartes des indices disponibles.")
+
+    with open("data/indices.json", "r", encoding="utf-8") as f:
+        indices = json.load(f)
+
+    for indice in indices:
+        if indice["id"] in detective["indices_trouves"]:
+            print()
+            print(indice["titre"])
+            print(indice["texte"])
+
+    print()
+    print("En recoupant les informations, vous remarquez certaines contradictions.")
+    print("Vous devez maintenant identifier l'incohérence.")
+
+    resultat = mini_jeux.incoherence(detective, verite)
+
+    if resultat == True:
+        print("Bonne analyse ! Vous avez identifié l'incohérence.")
+    else:
+        print("Vous n'avez pas identifié la bonne incohérence.")
+
+    print()
+    print("Vous confrontez les indices aux informations recueillies.")
+    print("Les scores de suspicion sont maintenant recalculés.")
+
+    scores = {}
+
+    for code in verite["scores_de_base"]:
+        scores[code] = verite["scores_de_base"][code]
+
+    for indice in detective["indices_trouves"]:
+
+        if indice == "I01":
+            if verite["complice"] != None:
+                scores[verite["complice"]] = scores[verite["complice"]] + 15
+            elif verite["coupable principal"] != None:
+                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+
+        elif indice == "I02":
+            if verite["coupable principal"] != None:
+                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+
+        elif indice == "I05":
+            if verite["complice"] != None:
+                scores[verite["complice"]] = scores[verite["complice"]] + 15
+            elif verite["coupable principal"] != None:
+                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+
+        elif indice == "I06":
+            if verite["coupable principal"] != None:
+                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+
+            if verite["type_affaire"] == "mise_en_scene":
+                if verite["innocente"] != None:
+                    scores[verite["innocente"]] = scores[verite["innocente"]] + 15
+
+        elif indice == "I08":
+            if verite["type_affaire"] == "mise_en_scene":
+                if verite["innocente"] != None:
+                    scores[verite["innocente"]] = scores[verite["innocente"]] + 15
+
+    for code in scores:
+        if scores[code] > 100:
+            scores[code] = 100
+
+        if scores[code] < 0:
+            scores[code] = 0
+
+
+
+    print()
+    print("Scores de suspicion (sur 100) : ")
+
+    with open("data/visiteurs.json", "r", encoding="utf-8") as f:
+        visiteurs = json.load(f)
+
+    with open("data/employes.json", "r", encoding="utf-8") as f:
+        employes = json.load(f)
+
+    for code in scores:
+        for personne in visiteurs:
+            if personne["code"] == code:
+                print(personne["nom"], ":", scores[code])
+
+        for personne in employes:
+            if personne["code"] == code:
+                print(personne["nom"], ":", scores[code])
+
+    utils.noter_au_journal("Analyse des indices et recalcul des scores de suspicion.")
+    detective["chapitre"] = 5
+
+    entrer()
+
+
 
 
 
 def _chapitre5(detective, contexte, verite):
-    return
+
 
 
 def _chapitre6(detective, contexte, verite):
