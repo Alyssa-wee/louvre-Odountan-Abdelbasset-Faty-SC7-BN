@@ -616,6 +616,7 @@ def _conclure(detective, contexte, verite, code_accuse, code_complice):
 
 
 
+
 def debuter_enquete(detective):
     if sauvegarde.verifier():
         reponse = input("Une ancienne partie existe. Voulez-vous la reprendre ? (oui/non) : ")
