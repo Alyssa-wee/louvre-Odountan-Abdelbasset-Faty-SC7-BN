@@ -634,7 +634,7 @@ def debuter_enquete(detective):
         contexte = {"interroges": []}
         verite = _generer_partie()
 
-    while detective["chapitre"] <= 3:
+    while detective["chapitre"] <= 5:
 
         if detective["chapitre"] == 1:
             _chapitre1(detective, contexte, verite)
@@ -645,6 +645,16 @@ def debuter_enquete(detective):
         elif detective["chapitre"] == 3:
             _chapitre3(detective, contexte, verite)
 
+        elif detective["chapitre"] == 4:
+            _chapitre4(detective, contexte, verite)
+
+        elif detective["chapitre"] == 5:
+            _chapitre5(detective, contexte, verite)
+
         sauvegarde.sauvegarder(detective, contexte, verite)
+
+    _chapitre6(detective, contexte, verite)
+    sauvegarde.effacer()
+
 
 
