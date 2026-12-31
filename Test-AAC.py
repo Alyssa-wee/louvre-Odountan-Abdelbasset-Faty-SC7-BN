@@ -62,7 +62,8 @@ def tester():
             jeu._chapitre3(detective, contexte, jeu._generer_partie())
             print(detective["chapitre"])
 
-
+        elif fonction == "_chapitre4":
+        elif fonction == "_chapitre5":
 
         elif fonction == "debuter_enquete":
             detective = {"nom": "Test", "chapitre": 1, "score": 0,

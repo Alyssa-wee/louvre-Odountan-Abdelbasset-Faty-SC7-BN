@@ -307,9 +307,9 @@ def _chapitre4(detective, contexte, verite):
     print("Vous examinez maintenant les cartes des indices disponibles.")
 
     with open("data/indices.json", "r", encoding="utf-8") as f:
-        indices = json.load(f)
+        cartes_indices = json.load(f)
 
-    for indice in indices:
+    for indice in cartes_indices:
         if indice["id"] in detective["indices_trouves"]:
             print()
             print(indice["titre"])
@@ -333,16 +333,6 @@ def _chapitre4(detective, contexte, verite):
     print("Les scores de suspicion sont maintenant recalculés.")
 
     scores = indices.analyser(detective, verite)
-
-    for code in scores:
-        if scores[code] > 100:
-            scores[code] = 100
-
-        if scores[code] < 0:
-            scores[code] = 0
-
-
-
 
     print()
     print("Scores de suspicion (sur 100) : ")
@@ -431,17 +421,9 @@ def _chapitre6(detective, contexte, verite):
     print("-" * 70)
 
     if verite["type_affaire"] == "faux_vol":
-        if "I10" not in detective["indices_trouves"]:
-            detective["indices_trouves"].append("I10")
+        _relever_indice(detective, "I10", verite)
 
     scores = indices.analyser(detective, verite)
-
-    for code in scores:
-        if scores[code] > 100:
-            scores[code] = 100
-
-        if scores[code] < 0:
-            scores[code] = 0
 
 
 
@@ -502,37 +484,34 @@ def _chapitre6(detective, contexte, verite):
             if valide == False:
                 print("Code inconnu. Veuillez recommencer.")
 
-    complice = "aucun"
+    complice = None
 
+    if coupable != "AUCUN":
 
+        print()
+        print("Désignez un éventuel complice.")
+        print("Codes : E01 à E05 ou 'aucun'.")
 
-    print()
-    print("Désignez un éventuel complice.")
-    print("Codes : E01 à E05 ou 'aucun'.")
+        valide = False
 
-    valide = False
+        while valide == False:
 
-    while valide == False:
+            complice = input("Complice (E01 à E05, ou 'aucun') : ")
+            complice = complice.strip().upper()
 
-        complice = input("Complice (E01 à E05, ou 'aucun') : ")
-        complice = complice.strip().upper()
+            if complice == "AUCUN":
+                valide = True
+
+            else:
+                for employe in employes:
+                    if employe["code"] == complice:
+                        valide = True
+
+                if valide == False:
+                    print("Code inconnu. Veuillez recommencer.")
 
         if complice == "AUCUN":
-            valide = True
-
-        else:
-            for employe in employes:
-                if employe["code"] == complice:
-                    valide = True
-
-        if valide == False:
-            print("Code inconnu. Veuillez recommencer.")
-
-    if coupable == "AUCUN":
-        coupable = None
-
-    if complice == "AUCUN":
-        complice = None
+            complice = None
 
     _conclure(detective, contexte, verite, coupable, complice)
 
