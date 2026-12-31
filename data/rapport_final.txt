@@ -7,4 +7,4 @@ Veritable complice : Aucun
 Coupable accuse : Aucun
 Complice accuse : Aucun
 Denouement : affaire_resolue
-Score final : 60
+Score final : 110

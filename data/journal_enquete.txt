@@ -8,3 +8,5 @@ Test du journal
 Decouverte du vol dans la Galerie d'Apollon
 Fin de l'enquete : affaire_resolue
 Score final : 60
+Fin de l'enquete : affaire_resolue
+Score final : 110

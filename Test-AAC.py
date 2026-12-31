@@ -86,7 +86,23 @@ def tester():
             jeu._chapitre6(detective, contexte, verite)
 
         elif fonction == "_conclure":
+            detective = {
+                "nom": "Test",
+                "chapitre": 6,
+                "score": 50,
+                "suspects_identifies": [],
+                "indices_trouves": []
+            }
+            verite = jeu._generer_partie()
+            contexte = {"interroges": []}
 
+            jeu._conclure(
+                detective,
+                contexte,
+                verite,
+                verite["coupable_principal"],
+                verite["complice"]
+            )
 
 
 
