@@ -62,22 +62,52 @@ def tester():
             jeu._chapitre3(detective, contexte, jeu._generer_partie())
             print(detective["chapitre"])
 
-        elif fonction == "_chapitre4":
-        elif fonction == "_chapitre5":
+        elif fonction == "_chapitre4" :
+            detective = {
+                "nom": "Test",
+                "chapitre": 4,
+                "score": 50,
+                "suspects_identifies": [],
+                "indices_trouves": ["I01", "I03", "I05"]
+                }
+
+            contexte = {"interroges": []}
+
+            verite = jeu._generer_partie()
+
+            jeu._chapitre4(detective, contexte, verite)
+
+
+        elif fonction == "_chapitre5" :
+            detective = {
+                "nom": "Test",
+                "chapitre": 5,
+                "score": 50,
+                "suspects_identifies": [],
+                "indices_trouves": ["I01", "I02", "I03", "I05", "I06"]
+                }
+
+            contexte = {"interroges": []}
+
+            verite = jeu._generer_partie()
+
+            jeu._chapitre5(detective, contexte, verite)
+
+
 
         elif fonction == "debuter_enquete":
             detective = {"nom": "Test", "chapitre": 1, "score": 0,
                          "suspects_identifies": [], "indices_trouves": []}
             jeu.debuter_enquete(detective)
 
-        elif fonction == "_chapitre6":
+        elif fonction == "_chapitre6" :
             detective = {
                 "nom": "Test",
                 "chapitre": 6,
                 "score": 0,
                 "suspects_identifies": [],
                 "indices_trouves": []
-            }
+                }
 
             verite = jeu._generer_partie()
             print("Affaire pour tester :", verite["type_affaire"])
@@ -93,7 +123,7 @@ def tester():
                 "score": 50,
                 "suspects_identifies": [],
                 "indices_trouves": []
-            }
+                }
             verite = jeu._generer_partie()
             contexte = {"interroges": []}
 
@@ -103,7 +133,7 @@ def tester():
                 verite,
                 verite["coupable_principal"],
                 verite["complice"]
-            )
+                )
 
 
 

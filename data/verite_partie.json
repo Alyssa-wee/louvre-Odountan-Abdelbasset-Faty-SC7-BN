@@ -1,21 +1,21 @@
 {
-    "coupable_principal": null,
+    "coupable_principal": "V02",
     "complice": null,
-    "type_affaire": "faux_vol",
+    "type_affaire": "voleur_unique",
     "innocente": null,
     "vol_au_depart": 20600000,
     "scores_de_base": {
-        "V01": 14,
-        "V02": 11,
-        "V03": 29,
-        "V04": 24,
-        "V05": 24,
-        "V06": 30,
-        "V07": 27,
-        "E01": 8,
-        "E02": 30,
-        "E03": 7,
-        "E04": 20,
-        "E05": 7
+        "V01": 30,
+        "V02": 13,
+        "V03": 11,
+        "V04": 25,
+        "V05": 9,
+        "V06": 16,
+        "V07": 17,
+        "E01": 15,
+        "E02": 29,
+        "E03": 30,
+        "E04": 27,
+        "E05": 22
     }
 }

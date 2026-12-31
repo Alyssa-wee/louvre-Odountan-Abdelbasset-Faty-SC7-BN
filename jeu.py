@@ -512,6 +512,8 @@ def _chapitre6(detective, contexte, verite):
 
         if complice == "AUCUN":
             complice = None
+    if coupable == "AUCUN":
+        coupable = None
 
     _conclure(detective, contexte, verite, coupable, complice)
 

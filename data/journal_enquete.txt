@@ -10,3 +10,11 @@ Fin de l'enquete : affaire_resolue
 Score final : 60
 Fin de l'enquete : affaire_resolue
 Score final : 110
+Fin de l'enquete : erreur_judiciaire
+Score final : 10
+Fin de l'enquete : affaire_non_resolue
+Score final : 5
+Fin de l'enquete : erreur_judiciaire
+Score final : 10
+Fin de l'enquete : affaire_non_resolue
+Score final : 5
