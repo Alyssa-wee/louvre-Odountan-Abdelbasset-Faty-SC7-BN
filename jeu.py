@@ -578,26 +578,26 @@ def _chapitre6(detective, contexte, verite):
 
     complice = "aucun"
 
-    if coupable != "AUCUN":
 
-        print()
-        print("Désignez un éventuel complice.")
-        print("Codes : E01 à E05 ou 'aucun'.")
 
-        valide = False
+    print()
+    print("Désignez un éventuel complice.")
+    print("Codes : E01 à E05 ou 'aucun'.")
 
-        while valide == False:
+    valide = False
 
-            complice = input("Complice (E01 à E05, ou 'aucun') : ")
-            complice = complice.strip().upper()
+    while valide == False:
 
-            if complice == "AUCUN":
-                valide = True
+        complice = input("Complice (E01 à E05, ou 'aucun') : ")
+        complice = complice.strip().upper()
 
-            else:
-                for employe in employes:
-                    if employe["code"] == complice:
-                        valide = True
+        if complice == "AUCUN":
+            valide = True
+
+        else:
+            for employe in employes:
+                if employe["code"] == complice:
+                    valide = True
 
                 if valide == False:
                     print("Code inconnu. Veuillez recommencer.")
