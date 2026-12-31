@@ -22,3 +22,6 @@ Pour commencer une partie, il suffit de lancer le fichier `main.py` avec Python.
 # Fonctionnalités principales
 
 Le jeu propose plusieurs fonctionnalités pour rendre l'enquête plus complète. Une affaire est générée aléatoirement et le joueur doit mener ses recherches en gérant les suspects, en réalisant des interrogatoires et en découvrant des indices. Il peut également analyser les informations trouvées et participer à des mini-jeux pour avancer dans les six chapitres. Il est possible de sauvegarder son enquête pour la reprendre plus tard. À la fin, le joueur doit désigner le coupable et éventuellement son complice.
+
+
+# Journal de bord : 
