@@ -476,7 +476,7 @@ def _chapitre6(detective, contexte, verite):
         if "I10" not in detective["indices_trouves"]:
             detective["indices_trouves"].append("I10")
 
-    scores = {}
+    scores = indices.analyser(detective, verite)
 
     for code in verite["scores_de_base"]:
         scores[code] = verite["scores_de_base"][code]
