@@ -603,15 +603,146 @@ def _chapitre6(detective, contexte, verite):
                     print("Code inconnu. Veuillez recommencer.")
 
     if coupable == "AUCUN":
-        coupable = "aucun"
+        coupable = None
 
     if complice == "AUCUN":
-        complice = "aucun"
+        complice = None
 
     _conclure(detective, contexte, verite, coupable, complice)
 
 
 def _conclure(detective, contexte, verite, code_accuse, code_complice):
+
+    print()
+    print("-" * 70)
+    print("VERDICT")
+    print("-" * 70)
+
+
+    denouement = ""
+
+    if verite["type_affaire"] == "faux_vol":
+
+        if code_accuse == None:
+            denouement = "affaire_resolue"
+        else:
+            denouement = "erreur_judiciaire"
+
+    elif code_accuse == None:
+        denouement = "affaire_non_resolue"
+
+    elif code_accuse != verite["coupable principal"]:
+        denouement = "erreur_judiciaire"
+
+    elif verite["complice"] != None:
+
+        if code_complice == verite["complice"]:
+            denouement = "affaire_resolue"
+        else:
+            denouement = "coupable_trouve_complice_manquant"
+
+    else:
+
+        if code_complice == None:
+            denouement = "affaire_resolue"
+        else:
+            denouement = "erreur_judiciaire"
+
+
+    if denouement == "affaire_resolue":
+        detective["score"] = detective["score"] + 60
+
+        print()
+        print("Bravo ! Vous avez résolu l'affaire.")
+
+    elif denouement == "coupable_trouve_complice_manquant":
+        detective["score"] = detective["score"] + 30
+
+        print()
+        print("Vous avez trouvé le coupable, mais votre accusation concernant le complice est incorrecte ou incomplète.")
+
+    elif denouement == "erreur_judiciaire":
+        detective["score"] = detective["score"] + 10
+
+        print()
+        print("Une erreur judiciaire a été commise.")
+        print("Vos accusations ne correspondent pas à la vérité.")
+
+    elif denouement == "affaire_non_resolue":
+        detective["score"] = detective["score"] + 5
+
+        print()
+        print("Faute d'accusation, le parquet classe l'affaire sans suite.")
+        print("L'affaire du Louvre restera non résolue.")
+
+
+    nom_coupable = "Aucun"
+    nom_complice = "Aucun"
+
+    with open("data/visiteurs.json", "r", encoding="utf-8") as f:
+        visiteurs = json.load(f)
+
+    with open("data/employes.json", "r", encoding="utf-8") as f:
+        employes = json.load(f)
+
+    for visiteur in visiteurs:
+        if visiteur["code"] == verite["coupable principal"]:
+            nom_coupable = visiteur["nom"]
+
+    if verite["complice"] != None:
+        for employe in employes:
+            if employe["code"] == verite["complice"]:
+                nom_complice = employe["nom"]
+
+
+    print()
+    print("Type d'affaire réel :", verite["type_affaire"])
+    print("Coupable réel :", nom_coupable)
+
+    if verite["complice"] != None:
+        print("Complice réel :", nom_complice)
+
+    print("Score final du détective :", detective["score"])
+
+
+    accusation_complice = "Aucun"
+
+    if code_complice != None:
+        accusation_complice = code_complice
+
+    accusation_coupable = "Aucun"
+
+    if code_accuse != None:
+        accusation_coupable = code_accuse
+
+
+    with open("data/rapport_final.txt", "w", encoding="utf-8") as f:
+
+        f.write("RAPPORT FINAL DE L'ENQUETE\n")
+        f.write("--------------------------\n")
+        f.write("Detective : " + detective["nom"] + "\n")
+        f.write("Type d'affaire : " + verite["type_affaire"] + "\n")
+        f.write("Veritable coupable : " + nom_coupable + "\n")
+        f.write("Veritable complice : " + nom_complice + "\n")
+        f.write("Coupable accuse : " + accusation_coupable + "\n")
+        f.write("Complice accuse : " + accusation_complice + "\n")
+        f.write("Denouement : " + denouement + "\n")
+        f.write("Score final : " + str(detective["score"]) + "\n")
+
+    print()
+    print("Rapport final enregistré dans data/rapport_final.txt")
+
+
+    with open("data/journal_enquete.txt", "a", encoding="utf-8") as f:
+
+        f.write("Fin de l'enquete : " + denouement + "\n")
+        f.write("Score final : " + str(detective["score"]) + "\n")
+
+    print()
+    print("Journal de bord enregistré dans data/journal_enquete.txt")
+
+    print()
+    print("Merci d'avoir enquêté, Détective", detective["nom"], "!")
 
 
 
