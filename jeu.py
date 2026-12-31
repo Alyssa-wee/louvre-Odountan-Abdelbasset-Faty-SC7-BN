@@ -300,15 +300,6 @@ def _chapitre4(detective, contexte, verite):
     if verite["type_affaire"] == "mise_en_scene":
         _relever_indice(detective, "I08", verite)
 
-    if "I02" not in detective["indices_trouves"]:
-        detective["indices_trouves"].append("I02")
-
-    if "I06" not in detective["indices_trouves"]:
-        detective["indices_trouves"].append("I06")
-
-    if verite["type_affaire"] == "mise_en_scene":
-        if "I08" not in detective["indices_trouves"]:
-            detective["indices_trouves"].append("I08")
 
 
 
@@ -328,6 +319,8 @@ def _chapitre4(detective, contexte, verite):
     print("En recoupant les informations, vous remarquez certaines contradictions.")
     print("Vous devez maintenant identifier l'incohérence.")
 
+
+
     resultat = mini_jeux.incoherence(detective, verite)
 
     if resultat == True:
@@ -339,41 +332,7 @@ def _chapitre4(detective, contexte, verite):
     print("Vous confrontez les indices aux informations recueillies.")
     print("Les scores de suspicion sont maintenant recalculés.")
 
-    scores = {}
-
-    for code in verite["scores_de_base"]:
-        scores[code] = verite["scores_de_base"][code]
-
-    for indice in detective["indices_trouves"]:
-
-        if indice == "I01":
-            if verite["complice"] != None:
-                scores[verite["complice"]] = scores[verite["complice"]] + 15
-            elif verite["coupable_principal"] != None:
-                scores[verite["coupable_principal"]] = scores[verite["coupable_principal"]] + 15
-
-        elif indice == "I02":
-            if verite["coupable_principal"] != None:
-                scores[verite["coupable_principal"]] = scores[verite["coupable_principal"]] + 15
-
-        elif indice == "I05":
-            if verite["complice"] != None:
-                scores[verite["complice"]] = scores[verite["complice"]] + 15
-            elif verite["coupable_principal"] != None:
-                scores[verite["coupable_principal"]] = scores[verite["coupable_principal"]] + 15
-
-        elif indice == "I06":
-            if verite["coupable_principal"] != None:
-                scores[verite["coupable_principal"]] = scores[verite["coupable_principal"]] + 15
-
-            if verite["type_affaire"] == "mise_en_scene":
-                if verite["innocente"] != None:
-                    scores[verite["innocente"]] = scores[verite["innocente"]] + 15
-
-        elif indice == "I08":
-            if verite["type_affaire"] == "mise_en_scene":
-                if verite["innocente"] != None:
-                    scores[verite["innocente"]] = scores[verite["innocente"]] + 15
+    scores = indices.analyser(detective, verite)
 
     for code in scores:
         if scores[code] > 100:
@@ -381,6 +340,7 @@ def _chapitre4(detective, contexte, verite):
 
         if scores[code] < 0:
             scores[code] = 0
+
 
 
 
@@ -476,46 +436,14 @@ def _chapitre6(detective, contexte, verite):
 
     scores = indices.analyser(detective, verite)
 
-    for code in verite["scores_de_base"]:
-        scores[code] = verite["scores_de_base"][code]
-
-    for indice in detective["indices_trouves"]:
-
-        if indice == "I01":
-            if verite["complice"] != None:
-                scores[verite["complice"]] = scores[verite["complice"]] + 15
-            elif verite["coupable_principal"] != None:
-                scores[verite["coupable_principal"]] = scores[verite["coupable_principal"]] + 15
-
-        elif indice == "I02":
-            if verite["coupable_principal"] != None:
-                scores[verite["coupable_principal"]] = scores[verite["coupable_principal"]] + 15
-
-        elif indice == "I05":
-            if verite["complice"] != None:
-                scores[verite["complice"]] = scores[verite["complice"]] + 15
-            elif verite["coupable_principal"] != None:
-                scores[verite["coupable_principal"]] = scores[verite["coupable_principal"]] + 15
-
-        elif indice == "I06":
-            if verite["coupable_principal"] != None:
-                scores[verite["coupable_principal"]] = scores[verite["coupable_principal"]] + 15
-
-            if verite["type_affaire"] == "mise_en_scene":
-                if verite["innocente"] != None:
-                    scores[verite["innocente"]] = scores[verite["innocente"]] + 15
-
-        elif indice == "I08":
-            if verite["type_affaire"] == "mise_en_scene":
-                if verite["innocente"] != None:
-                    scores[verite["innocente"]] = scores[verite["innocente"]] + 15
-
     for code in scores:
         if scores[code] > 100:
             scores[code] = 100
 
         if scores[code] < 0:
             scores[code] = 0
+
+
 
     with open("data/visiteurs.json", "r", encoding="utf-8") as f:
         visiteurs = json.load(f)
@@ -597,8 +525,8 @@ def _chapitre6(detective, contexte, verite):
                 if employe["code"] == complice:
                     valide = True
 
-                if valide == False:
-                    print("Code inconnu. Veuillez recommencer.")
+        if valide == False:
+            print("Code inconnu. Veuillez recommencer.")
 
     if coupable == "AUCUN":
         coupable = None
