@@ -79,11 +79,10 @@ def tester():
             }
 
             verite = jeu._generer_partie()
-            print("Affaire générée :", verite["type_affaire"])
+            print("Affaire pour tester :", verite["type_affaire"])
 
             contexte = {"interroges": []}
 
-            print("Lancement du chapitre 6")
             jeu._chapitre6(detective, contexte, verite)
 
         elif fonction == "_conclure":
