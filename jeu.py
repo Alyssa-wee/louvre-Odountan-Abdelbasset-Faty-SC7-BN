@@ -349,22 +349,22 @@ def _chapitre4(detective, contexte, verite):
         if indice == "I01":
             if verite["complice"] != None:
                 scores[verite["complice"]] = scores[verite["complice"]] + 15
-            elif verite["coupable principal"] != None:
-                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+            elif verite["coupable_principal"] != None:
+                scores[verite["coupable_principal"]] = scores[verite["coupable principal"]] + 15
 
         elif indice == "I02":
-            if verite["coupable principal"] != None:
-                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+            if verite["coupable_principal"] != None:
+                scores[verite["coupable_principal"]] = scores[verite["coupable principal"]] + 15
 
         elif indice == "I05":
             if verite["complice"] != None:
                 scores[verite["complice"]] = scores[verite["complice"]] + 15
-            elif verite["coupable principal"] != None:
+            elif verite["coupable_principal"] != None:
                 scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
 
         elif indice == "I06":
-            if verite["coupable principal"] != None:
-                scores[verite["coupable principal"]] = scores[verite["coupable principal"]] + 15
+            if verite["coupable_principal"] != None:
+                scores[verite["coupable_principal"]] = scores[verite["coupable principal"]] + 15
 
             if verite["type_affaire"] == "mise_en_scene":
                 if verite["innocente"] != None:
@@ -731,6 +731,7 @@ def _conclure(detective, contexte, verite, code_accuse, code_complice):
 
     print()
     print("Rapport final enregistré dans data/rapport_final.txt")
+
 
 
     with open("data/journal_enquete.txt", "a", encoding="utf-8") as f:
