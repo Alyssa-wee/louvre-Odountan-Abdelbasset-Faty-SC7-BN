@@ -18,3 +18,5 @@ Fin de l'enquete : erreur_judiciaire
 Score final : 10
 Fin de l'enquete : affaire_non_resolue
 Score final : 5
+Analyse des indices et recalcul des scores de suspicion.
+Reconstitution chronologique de la nuit du vol.
