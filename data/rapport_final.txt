@@ -1,1 +1,10 @@
-Test du rapport
+RAPPORT FINAL DE L'ENQUETE
+--------------------------
+Detective : Test
+Type d'affaire : faux_vol
+Veritable coupable : Aucun
+Veritable complice : Aucun
+Coupable accuse : Aucun
+Complice accuse : Aucun
+Denouement : affaire_resolue
+Score final : 60

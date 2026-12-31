@@ -69,6 +69,25 @@ def tester():
                          "suspects_identifies": [], "indices_trouves": []}
             jeu.debuter_enquete(detective)
 
+        elif fonction == "_chapitre6":
+            detective = {
+                "nom": "Test",
+                "chapitre": 6,
+                "score": 0,
+                "suspects_identifies": [],
+                "indices_trouves": []
+            }
+
+            verite = jeu._generer_partie()
+            print("Affaire générée :", verite["type_affaire"])
+
+            contexte = {"interroges": []}
+
+            print("Lancement du chapitre 6")
+            jeu._chapitre6(detective, contexte, verite)
+
+        elif fonction == "_conclure":
+
 
 
 
@@ -202,7 +221,6 @@ def tester():
             verite = jeu._generer_partie()
             enquete.interroger(detective, input("Code : "), verite, contexte)
             print("Score :", detective["score"])
-
 
 
 

@@ -6,3 +6,5 @@ Interrogatoires terminés et analyse du registre de présence.
 Decouverte du vol dans la Galerie d'Apollon
 Test du journal
 Decouverte du vol dans la Galerie d'Apollon
+Fin de l'enquete : affaire_resolue
+Score final : 60
