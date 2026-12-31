@@ -13,15 +13,12 @@ C'est un projet réalisé par :
 
 
 
-Une fois le programme lancé, le joueur peut commencer son enquête et suivre les différentes étapes proposées.
 
-Il devra progresser à travers les six chapitres en réalisant différentes actions :
 
-- Découvrir le contexte de l'affaire.
-- Examiner les lieux et rechercher des indices.
-- Interroger les visiteurs et les employés.
-- Résoudre les différentes énigmes.
-- Analyser les informations recueillies.
-- Procéder à l'accusation finale.
+# Utilisation
 
-Tout au long de l'enquête, les choix du joueur lui permettent de faire avancer ses investigations et de découvrir la vérité sur le vol des Joyaux du Louvre.
+Pour commencer une partie, il suffit de lancer le fichier `main.py` avec Python. Le jeu démarre dans le terminal et le joueur est invité à entrer son nom pour commencer l'enquête. Il peut ensuite suivre les instructions affichées pour avancer dans le jeu.
+
+# Fonctionnalités principales
+
+Le jeu propose plusieurs fonctionnalités pour rendre l'enquête plus complète. Une affaire est générée aléatoirement et le joueur doit mener ses recherches en gérant les suspects, en réalisant des interrogatoires et en découvrant des indices. Il peut également analyser les informations trouvées et participer à des mini-jeux pour avancer dans les six chapitres. Il est possible de sauvegarder son enquête pour la reprendre plus tard. À la fin, le joueur doit désigner le coupable et éventuellement son complice.
