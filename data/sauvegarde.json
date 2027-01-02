@@ -1,54 +1,6 @@
 {
-    "detective": {
-        "nom": "Célia",
-        "chapitre": 5,
-        "score": 43,
-        "suspects_identifies": [
-            "V01",
-            "V02"
-        ],
-        "indices_trouves": [
-            "I01",
-            "I03",
-            "I04",
-            "I05",
-            "I02",
-            "I06"
-        ],
-        "hypotheses": [
-            "V03 est suspect. Tu devrais l'interroger en priorité.",
-            "V06 est presque innocente.",
-            "V07 est presque innocente.",
-            "E03 est presque innocente."
-        ]
-    },
-    "contexte": {
-        "interroges": [
-            "V01",
-            "E01",
-            "V02"
-        ]
-    },
-    "verite": {
-        "coupable_principal": "V03",
-        "complice": null,
-        "type_affaire": "voleur_unique",
-        "innocente": null,
-        "vol_au_depart": 20600000,
-        "scores_de_base": {
-            "V01": 29,
-            "V02": 20,
-            "V03": 6,
-            "V04": 29,
-            "V05": 27,
-            "V06": 8,
-            "V07": 7,
-            "E01": 16,
-            "E02": 23,
-            "E03": 6,
-            "E04": 30,
-            "E05": 27
-        }
-    },
-    "sauvegarde_le": "02/01/2027 03:04:12"
+    "detective": null,
+    "contexte": null,
+    "verite": null,
+    "sauvegarde_le": null
 }

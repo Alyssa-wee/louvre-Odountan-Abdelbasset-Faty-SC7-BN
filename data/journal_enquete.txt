@@ -25,3 +25,6 @@ Inspection de la Galerie d'Apollon et decouverte de l'alarme neutralisee.
 Interrogatoires terminés et analyse du registre de présence.
 Analyse des indices et recalcul des scores de suspicion.
 Analyse des indices et recalcul des scores de suspicion.
+Reconstitution chronologique de la nuit du vol.
+Fin de l'enquete : affaire_resolue
+Score final : 110

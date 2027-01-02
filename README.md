@@ -58,19 +58,20 @@ Chaque personnage possède un code permettant de l'identifier. Les visiteurs ont
 
 - **Interrogatoires**
 
-Le joueur peut interroger les visiteurs et les employés du musée. Leurs témoignages dépendent de leur implication dans l'affaire. Le joueur doit également prêter attention à leurs réactions.
+Le joueur peut interroger les visiteurs et les employés du musée. Leurs témoignages dépendent de leur implication dans l'affaire. Le joueur doit aussi prêter attention à leurs réactions.
 
 - **Découverte et analyse des indices**
 
-En examinant les lieux, le joueur découvre différents indices. Certains permettent d'innocenter des personnages tandis que d'autres renforcent les soupçons à leur égard. Chaque personnage possède un score de suspicion sur 100.
+En examinant les lieux, le joueur découvre différents indices. Certains permettent d'innocenter des personnages tandis que d'autres renforcent les soupçons à leur égard. 
+Chaque personnage possède un score de suspicion sur 100.
 
 - **Mini-jeux**
 
-Quatre. Mini jeux sont proposés au cours de l'enquête :
+Quatre Mini jeux sont proposés au cours de l'enquête :
 
 - Retrouver le code d'accès à la salle des caméras.
 - Retrouver un mot-clé dans le registre de nuit.
-- Repérer une incohérence
+- Repérer une incohérence.
 - Remettre les évènements de la nuit dans l'ordre chronologique.
 
 Le joueur peut gagner perdre des points selon ses réponses. En cas d'échecs, il peut tout de même poursuivre son enquête.
@@ -82,7 +83,7 @@ Il doit ensuite examiner les lieux, rechercher des indices, interroger les perso
 
 - **Sauvegarde et reprise de l'enquête**
 
-La partie est automatiquement sauvegardée à fin de chacun des cinq premiers chapitres. Les joueurs peut ainsi reprendre son enquête sans perdre les informations déjà recueillies.
+La partie est automatiquement sauvegardée à fin de chacun des cinq premiers chapitres. Le joueur peut ainsi reprendre son enquête sans perdre les informations déjà recueillies.
 
 - **Accusation finale**
 
@@ -97,14 +98,15 @@ La conclusion de l'enquête dépend de son accusation et du scénario généré 
 Nous avons commencé notre projet le 1er décembre 2026.
 Lors de la première séance, nous avons pris connaissance du sujet et nous nous sommes répartis les premiers modules.
 
-Célia a commencé par le module 'utils.py', Aryn par 'personnages.py' et Alyssa par 'main.py'. Nous avons choisi de ne pas répartir tous les modules dès le début. Lorsqu'une d'entre nous termine son module, elle choisissait le suivant parmi ceux qui restait à réaliser.
+Célia a commencé par le module 'utils.py', Aryn par 'personnages.py' et Alyssa par 'main.py'. Nous avons choisi de ne pas répartir tous les modules dès le début. Lorsqu'une d'entre nous terminait son module, elle choisissait le suivant parmi ceux qui restaientt à réaliser.
 
-Pendant les séances, nous travaillons principalement chacune de notre côté, mais nous nous posions régulièrement des questions et nous nous en ions en cas de difficulté.
-En dehors des cours, nous communiquions également sur Instagram, pour tenir au courant de notre avancement.
+Pendant les séances, nous travaillions principalement chacune de notre côté, mais nous nous posions souvent des questions et nous nous entraidions en cas de difficulté.
+En dehors des cours, nous communiquions également sur Instagram pour nous tenir au courant de notre avancement.
 
-Au début du projet, nous avons rencontré plusieurs difficultés avec l'utilisation de Git dans PyCharm. Des messages d'erreur apparaît régulièrement lorsque nous effectuons des commits, des push des pull. Nous avons dû faire appel à plusieurs reprises à nos professeurs pour nous aider à résoudre ces problèmes. Nous avons également dû recommencer une partie de notre travail qui n'avait pas été enregistrée.
+Au début du projet, nous avons rencontré plusieurs difficultés avec l'utilisation de Git dans PyCharm. Des messages d'erreur apparaissait souvent lorsque nous effectuions des commits, des push ou des pull. Nous avons dû faire appel à plusieurs reprises à nos professeurs pour nous aider à résoudre ces problèmes. Nous avons également dû recommencer une partie de notre travail qui n'avait pas été enregistrée.
 
-Avant le dépôt intermédiaire, nous avions terminé les trois premiers chapitres de l'enquête, comprenant notamment la découverte du vol, la recherche d'indice et les interrogatoires des personnages.
+Avant le dépôt intermédiaire, nous avions terminé
+les trois premiers chapitres de l'enquête, comprenant notamment la découverte du vol, la recherche d'indice et les interrogatoires des personnages.
 
 Nous avons poursuivi le développement du projet pendant les vacances de Noël afin de terminer les derniers chapitre et les mini-jeux restants. À ce stade, nous étions plus à l'aise avec les outils utilisés et nous rencontrions moins de difficultés pour avancer sur nos modules.
 
@@ -134,7 +136,7 @@ Au cours du développement, nous avons pris en compte différentes erreurs que l
 
 - Lors de la création du détective, le joueur ne peut pas saisir un vide ou composé uniquement d'espaces.
 
-- Lors des interrogatoires, si le joueur saisit un code qui ne correspond à aucun personnage, un message d'erreur s'affiche.
+- Lors des interrogatoires, si le joueur saisit un code qui ne correspond à aucun personnage un message d'erreur s'affiche.
 
 - Pour certains mini-jeux, nous avons pris en compte des différences entre les majuscules et les minuscules, les espaces et les accents afin de ne pas pénaliser le joueur pour une différence d'écriture.
 
@@ -144,4 +146,37 @@ Au cours du développement, nous avons pris en compte différentes erreurs que l
 
 - En cas d'échec à un mini-jeu, le joueur perd des points mais poursuivre son enquête.
 
-- Avant de proposer la reprise d'une partie, le programme, vérifie qu'une sauvegarde exploitable existe.
+- Avant de proposer la reprise d'une partie, le programme vérifie qu'une sauvegarde exploitable existe.
+
+### Bugs connus
+
+Lors de nos tests, nous avons constaté que les scores de suspicion étaient affichés dans l'ordre des personnages et non du plus suspect au moins suspect.
+
+Nous avions déjà créé une fonction permettant de les classer mais nous avions oublié de l'appeler dans le chapitre 4. Nous avons corrigé ce problème puis relancer la partie pour vérifier le résultat.
+
+Après cette correction, nous avons pu terminer une enquête de type voleur unique sans rencontrer de problème bloquant.
+
+### Stratégies de test
+
+Nous avons créé un fichier 'Test-AAC.py' afin de pouvoir tester certaines ponctions, indépendamment du reste du jeu.
+
+Nous avons aussi lancé une partie depuis 'main.py' pour vérifier le fonctionnement des différents modules, lorsqu'ils sont utilisés ensemble.
+
+Pendant cette partie, nous avons volontairement saisi des réponses incorrectes pour observer la réaction du programme. Nous avons aussi interrompu l'enquête au chapitre 4 afin de vérifier que nous pouvions la reprendre sans perdre notre progression.
+
+### Résultats obtenus
+
+| Test effectué | Résultat obtenu |
+|---|---|
+| Saisie d'un nom vide | Un message d'erreur apparaît et le nom est redemandé. |
+| Lancement de l'enquête | Les quatre bijoux et leur valeur totale de 20 600 000 € sont affichés. |
+| Saisie des codes 123 puis 154 | Le premier code est refusé et le second permet d'ouvrir la porte. |
+| Interrogatoire avec le code V99 | Le programme indique que le code est inconnu. |
+| Interrogatoire avec le code v02 | Fantômas est correctement identifié malgré la minuscule. |
+| Recherche du mot-clé RESERVES | La réponse est acceptée malgré les majuscules et l'absence d'accents. |
+| Reprise de la partie | Le chapitre 4, les 33 points, les deux suspects et les quatre indices sont retrouvés. |
+| Détection d'incohérences | La saisie Z est refusée et la réponse b est acceptée. |
+| Classement des suspects | Les personnages sont affichés par ordre décroissant de suspicion au chapitre 6. |
+| Reconstruction des horaires | La réponse A B C D E F est acceptée après une première erreur. |
+| Accusation finale | Carmen Sandiego est reconnue coupable et l'affaire est résolue avec 110 points. |
+| Vérification des fichiers | Le rapport et le journal sont mis à jour et la sauvegarde est réinitialisée. |

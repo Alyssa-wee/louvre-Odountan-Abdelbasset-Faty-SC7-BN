@@ -1,10 +1,10 @@
 RAPPORT FINAL DE L'ENQUETE
 --------------------------
-Detective : Test
-Type d'affaire : mise_en_scene
-Veritable coupable : Fantômas
+Detective : Célia
+Type d'affaire : voleur_unique
+Veritable coupable : Carmen Sandiego
 Veritable complice : Aucun
-Coupable accuse : Aucun
+Coupable accuse : V03
 Complice accuse : Aucun
-Denouement : affaire_non_resolue
-Score final : 5
+Denouement : affaire_resolue
+Score final : 110
