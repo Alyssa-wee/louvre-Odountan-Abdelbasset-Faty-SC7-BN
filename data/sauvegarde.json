@@ -1,8 +1,8 @@
 {
     "detective": {
         "nom": "Célia",
-        "chapitre": 4,
-        "score": 33,
+        "chapitre": 5,
+        "score": 43,
         "suspects_identifies": [
             "V01",
             "V02"
@@ -11,7 +11,15 @@
             "I01",
             "I03",
             "I04",
-            "I05"
+            "I05",
+            "I02",
+            "I06"
+        ],
+        "hypotheses": [
+            "V03 est suspect. Tu devrais l'interroger en priorité.",
+            "V06 est presque innocente.",
+            "V07 est presque innocente.",
+            "E03 est presque innocente."
         ]
     },
     "contexte": {
@@ -42,5 +50,5 @@
             "E05": 27
         }
     },
-    "sauvegarde_le": "02/01/2027 02:54:42"
+    "sauvegarde_le": "02/01/2027 03:04:12"
 }

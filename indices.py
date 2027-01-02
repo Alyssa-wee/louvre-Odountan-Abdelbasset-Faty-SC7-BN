@@ -1,4 +1,5 @@
 import utils
+import personnages
 
 def choisir_indices(type_affaire) :
     if type_affaire == "faux_vol" :
@@ -154,7 +155,7 @@ def afficher_scores(scores):
                 personnes[j] = temporaire
 
     for personne in personnes:
-        print(personne, ":", scores[personne], "/100")
+        print(personnages.CODES[personne], ":", scores[personne], "/100")
 
 
 def afficher_cartes(detective, verite):
