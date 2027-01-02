@@ -180,3 +180,31 @@ Pendant cette partie, nous avons volontairement saisi des réponses incorrectes 
 | Reconstruction des horaires | La réponse A B C D E F est acceptée après une première erreur. |
 | Accusation finale | Carmen Sandiego est reconnue coupable et l'affaire est résolue avec 110 points. |
 | Vérification des fichiers | Le rapport et le journal sont mis à jour et la sauvegarde est réinitialisée. |
+
+
+#### Captures d'écran
+
+**Lancement du jeu et vérification du nom du détective**
+
+![Lancement](captures/test_lancement.png)
+
+**Interrogatoire des personnages**
+
+![Interrogatoires](captures/test_interrogatoires.png)
+
+**Recherche du mot-clé dans le registre**
+
+![Mot-clé](captures/test_mots_cles.png)
+
+**Reprise d'une enquête sauvegardée**
+
+![Sauvegarde](captures/test_sauvegarde.png)
+
+**Reconstitution chronologique**
+
+![Horaires](captures/test_horaires.png)
+
+**Accusation et verdict final**
+
+![Verdict](captures/test_accusations_final.png)
+
