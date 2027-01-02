@@ -126,5 +126,22 @@ Nous nous sommes répartis les différents modules du projet, afin de pouvoir av
 | `Test-AAC.py` | Alyssa | Mise en place des tests des différentes fonctions |
 | `README.md` | Célia | Rédaction et mise en forme du README |
 
+## 3. Contrôle, tests et validation
 
+### Gestion des entrées et des erreurs
 
+Au cours du développement, nous avons pris en compte différentes erreurs que le joueur pouvait commettre lors de sa partie.
+
+- Lors de la création du détective, le joueur ne peut pas saisir un vide ou composé uniquement d'espaces.
+
+- Lors des interrogatoires, si le joueur saisit un code qui ne correspond à aucun personnage, un message d'erreur s'affiche.
+
+- Pour certains mini-jeux, nous avons pris en compte des différences entre les majuscules et les minuscules, les espaces et les accents afin de ne pas pénaliser le joueur pour une différence d'écriture.
+
+- Dans le mini-jeu de détection d'incohérences, seules les réponses A, B, ou C sont acceptées. Si le joueur saisit une autre lettre, une nouvelle réponse lui ai demandée sans lui faire perdre de tentative.
+
+- Les scores de suspicion des personnages sont compris entre 0 et 100.
+
+- En cas d'échec à un mini-jeu, le joueur perd des points mais poursuivre son enquête.
+
+- Avant de proposer la reprise d'une partie, le programme, vérifie qu'une sauvegarde exploitable existe.
