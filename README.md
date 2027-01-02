@@ -90,9 +90,41 @@ La partie est automatiquement sauvegardée à fin de chacun des cinq premiers ch
 La conclusion de l'enquête dépend de son accusation et du scénario généré en début de partie.
 
 
+## 2. Journal de bord 
+
+### Chronologie du projet
+
+Nous avons commencé notre projet le 1er décembre 2026.
+Lors de la première séance, nous avons pris connaissance du sujet et nous nous sommes répartis les premiers modules.
+
+Célia a commencé par le module 'utils.py', Aryn par 'personnages.py' et Alyssa par 'main.py'. Nous avons choisi de ne pas répartir tous les modules dès le début. Lorsqu'une d'entre nous termine son module, elle choisissait le suivant parmi ceux qui restait à réaliser.
+
+Pendant les séances, nous travaillons principalement chacune de notre côté, mais nous nous posions régulièrement des questions et nous nous en ions en cas de difficulté.
+En dehors des cours, nous communiquions également sur Instagram, pour tenir au courant de notre avancement.
+
+Au début du projet, nous avons rencontré plusieurs difficultés avec l'utilisation de Git dans PyCharm. Des messages d'erreur apparaît régulièrement lorsque nous effectuons des commits, des push des pull. Nous avons dû faire appel à plusieurs reprises à nos professeurs pour nous aider à résoudre ces problèmes. Nous avons également dû recommencer une partie de notre travail qui n'avait pas été enregistrée.
+
+Avant le dépôt intermédiaire, nous avions terminé les trois premiers chapitres de l'enquête, comprenant notamment la découverte du vol, la recherche d'indice et les interrogatoires des personnages.
+
+Nous avons poursuivi le développement du projet pendant les vacances de Noël afin de terminer les derniers chapitre et les mini-jeux restants. À ce stade, nous étions plus à l'aise avec les outils utilisés et nous rencontrions moins de difficultés pour avancer sur nos modules.
 
 
+### Répartion des tâches
 
+Nous nous sommes répartis les différents modules du projet, afin de pouvoir avancer chacune de notre coté.
+
+| Module ou fichier | Membres | Travail réalisé |
+|---|---|---|
+| `utils.py` | Célia | Fonctions utilitaires et gestion des fichiers |
+| `personnages.py` | Aryn | Chargement des personnages |
+| `main.py` | Alyssa | Lancement du jeu et création du détective |
+| `sauvegarde.py` | Célia | Sauvegarde, chargement et suppression des parties |
+| `indices.py` | Alyssa | Gestion des indices et calcul des scores de suspicion |
+| `enquete.py` | Aryn | Gestion des interrogatoires et des témoignages |
+| `mini_jeux.py` | Célia | Développement des quatre mini-jeux |
+| `jeu.py` | Alyssa | Déroulement des six chapitres de l'enquête |
+| `Test-AAC.py` | Alyssa | Mise en place des tests des différentes fonctions |
+| `README.md` | Célia | Rédaction et mise en forme du README |
 
 
 
