@@ -337,20 +337,7 @@ def _chapitre4(detective, contexte, verite):
     print()
     print("Scores de suspicion (sur 100) : ")
 
-    with open("data/visiteurs.json", "r", encoding="utf-8") as f:
-        visiteurs = json.load(f)
-
-    with open("data/employes.json", "r", encoding="utf-8") as f:
-        employes = json.load(f)
-
-    for code in scores:
-        for personne in visiteurs:
-            if personne["code"] == code:
-                print(personne["nom"], ":", scores[code])
-
-        for personne in employes:
-            if personne["code"] == code:
-                print(personne["nom"], ":", scores[code])
+    indices.afficher_scores(scores)
 
     utils.noter_au_journal("Analyse des indices et recalcul des scores de suspicion.")
     detective["chapitre"] = 5

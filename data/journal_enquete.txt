@@ -20,3 +20,7 @@ Fin de l'enquete : affaire_non_resolue
 Score final : 5
 Analyse des indices et recalcul des scores de suspicion.
 Reconstitution chronologique de la nuit du vol.
+Decouverte du vol dans la Galerie d'Apollon
+Inspection de la Galerie d'Apollon et decouverte de l'alarme neutralisee.
+Interrogatoires terminés et analyse du registre de présence.
+Analyse des indices et recalcul des scores de suspicion.
