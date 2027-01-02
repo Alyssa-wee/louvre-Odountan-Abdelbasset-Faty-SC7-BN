@@ -5,6 +5,9 @@ import personnages
 import indices
 import enquete
 import mini_jeux
+import sauvegarde
+import json
+import os
 
 
 
@@ -63,13 +66,112 @@ def tester():
             print(detective["chapitre"])
 
 
+        elif fonction == "_chapitre4" :
+            detective = {
+                "nom": "Test",
+                "chapitre": 4,
+                "score": 50,
+                "suspects_identifies": [],
+                "indices_trouves": ["I01", "I03", "I05"]
+                }
+
+            contexte = {"interroges": []}
+
+            verite = jeu._generer_partie()
+
+            jeu._chapitre4(detective, contexte, verite)
+
+
+        elif fonction == "_chapitre5" :
+            detective = {
+                "nom": "Test",
+                "chapitre": 5,
+                "score": 50,
+                "suspects_identifies": [],
+                "indices_trouves": ["I01", "I02", "I03", "I05", "I06"]
+                }
+
+            contexte = {"interroges": []}
+
+            verite = jeu._generer_partie()
+
+            jeu._chapitre5(detective, contexte, verite)
+
+
 
         elif fonction == "debuter_enquete":
             detective = {"nom": "Test", "chapitre": 1, "score": 0,
                          "suspects_identifies": [], "indices_trouves": []}
             jeu.debuter_enquete(detective)
 
+        elif fonction == "_chapitre6" :
+            detective = {
+                "nom": "Test",
+                "chapitre": 6,
+                "score": 0,
+                "suspects_identifies": [],
+                "indices_trouves": []
+                }
 
+            verite = jeu._generer_partie()
+            print("Affaire pour tester :", verite["type_affaire"])
+
+            contexte = {"interroges": []}
+
+            jeu._chapitre6(detective, contexte, verite)
+
+        elif fonction == "_conclure":
+            detective = {
+                "nom": "Test",
+                "chapitre": 6,
+                "score": 50,
+                "suspects_identifies": [],
+                "indices_trouves": []
+                }
+            verite = jeu._generer_partie()
+            contexte = {"interroges": []}
+
+            jeu._conclure(
+                detective,
+                contexte,
+                verite,
+                verite["coupable_principal"],
+                verite["complice"]
+                )
+
+
+    elif choix == "sauvegarde":
+        fonction = input("Quelle fonction ? ")
+
+        if fonction == "verifier":
+            print(sauvegarde.verifier())
+
+        elif fonction == "sauvegarder":
+            detective = {
+                "nom": "Test",
+                "chapitre": 3,
+                "score": 25,
+                "suspects_identifies": ["V01"],
+                "indices_trouves": ["I01"]
+            }
+
+            contexte = {"interroges": ["V01"]}
+            verite = jeu._generer_partie()
+
+            sauvegarde.sauvegarder(detective, contexte, verite)
+            print("Sauvegarde effectuée.")
+            print("Vérification :", sauvegarde.verifier())
+
+        elif fonction == "charger":
+            detective, contexte, verite = sauvegarde.charger()
+            print("Détective :", detective)
+            print("Contexte :", contexte)
+            print("Vérité :", verite)
+
+        elif fonction == "effacer":
+            sauvegarde.effacer()
+            print("Sauvegarde effacée.")
+            print("Vérification :", sauvegarde.verifier())
 
 
     elif choix == "main":
@@ -77,13 +179,30 @@ def tester():
 
 
 
-
-
-
     elif choix == "utils":
         fonction = input("Quelle fonction ? ")
 
-        if fonction == "chemin":
+
+        if fonction == "ecrire_json":
+            donnees = {"test": "fonctionnement"}
+            utils.ecrire_json(donnees, "data/test_utils.json")
+            print(utils.charger_fichier("test_utils.json"))
+            os.remove("data/test_utils.json")
+
+        elif fonction == "noter_au_journal":
+            utils.noter_au_journal("Test de la fonction noter_au_journal.")
+            print("Message ajouté au journal.")
+
+        elif fonction == "remplacer_rapport":
+            utils.remplacer_rapport("Test de la fonction remplacer_rapport.")
+            print("Rapport remplacé.")
+
+        elif fonction == "trier":
+            scores = {"V01": 20, "V02": 80, "E01": 45}
+            print(utils.trier(scores))
+
+
+        elif fonction == "chemin":
             print(utils.chemin("visiteurs.json"))
 
 
@@ -100,6 +219,7 @@ def tester():
         print(personnages.VISITEURS)
         print(personnages.EMPLOYES)
         print(personnages.CODES)
+        print(personnages._lire_personnages("visiteurs.json"))
 
 
 
@@ -115,6 +235,17 @@ def tester():
             type_affaire = input("Type d'affaire : ")
             print(indices.choisir_indices(type_affaire))
 
+
+
+        elif fonction == "_cibles":
+            verite = jeu._generer_partie()
+
+            role = input("Rôle de l'indice : ")
+
+            implique, innocente = indices._cibles(role, verite)
+
+            print("Personnes impliquées :", implique)
+            print("Personnes innocentées :", innocente)
 
 
         elif fonction == "cartes_trouvees":
@@ -202,7 +333,6 @@ def tester():
             verite = jeu._generer_partie()
             enquete.interroger(detective, input("Code : "), verite, contexte)
             print("Score :", detective["score"])
-
 
 
 

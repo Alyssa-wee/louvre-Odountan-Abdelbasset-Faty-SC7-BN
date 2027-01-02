@@ -1,1 +1,10 @@
-Test du rapport
+RAPPORT FINAL DE L'ENQUETE
+--------------------------
+Detective : Test
+Type d'affaire : mise_en_scene
+Veritable coupable : Fantômas
+Veritable complice : Aucun
+Coupable accuse : Aucun
+Complice accuse : Aucun
+Denouement : affaire_non_resolue
+Score final : 5

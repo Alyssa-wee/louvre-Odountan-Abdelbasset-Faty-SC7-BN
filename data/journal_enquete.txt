@@ -5,3 +5,18 @@ Inspection de la Galerie d'Apollon et decouverte de l'alarme neutralisee.
 Interrogatoires terminés et analyse du registre de présence.
 Decouverte du vol dans la Galerie d'Apollon
 Test du journal
+Decouverte du vol dans la Galerie d'Apollon
+Fin de l'enquete : affaire_resolue
+Score final : 60
+Fin de l'enquete : affaire_resolue
+Score final : 110
+Fin de l'enquete : erreur_judiciaire
+Score final : 10
+Fin de l'enquete : affaire_non_resolue
+Score final : 5
+Fin de l'enquete : erreur_judiciaire
+Score final : 10
+Fin de l'enquete : affaire_non_resolue
+Score final : 5
+Analyse des indices et recalcul des scores de suspicion.
+Reconstitution chronologique de la nuit du vol.
